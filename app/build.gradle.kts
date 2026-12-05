@@ -103,13 +103,3 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
-
-tasks.register("installAppIcon") {
-    doLast {
-        copy {
-            from("../icon/icon.png")
-            into("src/main/res/mipmap-xxxhdpi")
-            rename { "ic_launcher_foreground.png" }
-        }
-    }
-}

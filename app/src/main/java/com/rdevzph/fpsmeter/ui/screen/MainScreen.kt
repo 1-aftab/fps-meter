@@ -1424,27 +1424,27 @@ fun OverlaySettingsPanel(
                     )
                 }
 
-                Spacer(Modifier.height(10.dp))
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 4.dp)
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(stringResource(R.string.show_api_badge), style = MaterialTheme.typography.labelMedium)
-                        Text(
-                            stringResource(R.string.show_api_badge_desc),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Switch(
-                        checked = settings.showGraphicsApi,
-                        onCheckedChange = { onChange(settings.copy(showGraphicsApi = it)) },
-                        modifier = Modifier.scale(0.8f)
+            }
+            Spacer(Modifier.height(10.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 4.dp)
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.show_api_badge), style = MaterialTheme.typography.labelMedium)
+                    Text(
+                        stringResource(R.string.show_api_badge_desc),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
+                Switch(
+                    checked = settings.showGraphicsApi,
+                    onCheckedChange = { onChange(settings.copy(showGraphicsApi = it)) },
+                    modifier = Modifier.scale(0.8f)
+                )
             }
         }
     }
@@ -2107,7 +2107,7 @@ fun OverlaySettingsPanel(
 
         Spacer(Modifier.height(12.dp))
 
-        val hasApi = settings.showFps && settings.fpsProvider == FpsProvider.SURFACE_FLINGER && settings.showGraphicsApi
+        val hasApi = com.rdevzph.fpsmeter.model.shouldShowRendererBadge(settings.showFps, settings.fpsProvider, settings.showGraphicsApi)
         val hasMs = settings.showFps && settings.showMs
         val hasCpu = settings.showCpuTemp
         val hasGpu = settings.showGpuTemp

@@ -248,21 +248,21 @@ class FloatingToggleButton(
                 text = "REC"
                 setTextColor(Color.WHITE)
                 background = GradientDrawable().apply {
-                    setColor(Color.parseColor("#DC2626"))
+                    setColor(Color.parseColor("#5C5C5C"))
                     cornerRadius = 8 * dp
                 }
             } else if (isConfigured) {
                 text = context.getString(R.string.floating_ready)
-                setTextColor(Color.parseColor("#4ADE80"))
+                setTextColor(Color.parseColor("#A7A7A7"))
                 background = GradientDrawable().apply {
-                    setColor(Color.parseColor("#143220"))
+                    setColor(Color.parseColor("#272727"))
                     cornerRadius = 8 * dp
                 }
             } else {
                 text = context.getString(R.string.floating_rec_off)
-                setTextColor(Color.parseColor("#94A3B8"))
+                setTextColor(Color.parseColor("#A1A1A1"))
                 background = GradientDrawable().apply {
-                    setColor(Color.parseColor("#1E293B"))
+                    setColor(Color.parseColor("#282828"))
                     cornerRadius = 8 * dp
                 }
             }
@@ -271,27 +271,27 @@ class FloatingToggleButton(
         menuRecordBtn?.apply {
             if (recording) {
                 text = context.getString(R.string.floating_stop_recording)
-                setTextColor(Color.parseColor("#FCA5A5"))
+                setTextColor(Color.parseColor("#BFBFBF"))
                 background = GradientDrawable().apply {
-                    setColor(Color.parseColor("#3B151E"))
+                    setColor(Color.parseColor("#212121"))
                     cornerRadius = 10 * dp
-                    setStroke((1 * dp).toInt(), Color.parseColor("#EF4444"))
+                    setStroke((1 * dp).toInt(), Color.parseColor("#777777"))
                 }
             } else if (isConfigured) {
                 text = context.getString(R.string.floating_start_recording)
-                setTextColor(Color.parseColor("#F87171"))
+                setTextColor(Color.parseColor("#999999"))
                 background = GradientDrawable().apply {
-                    setColor(Color.parseColor("#1E293B"))
+                    setColor(Color.parseColor("#282828"))
                     cornerRadius = 10 * dp
-                    setStroke((1 * dp).toInt(), Color.parseColor("#DC2626"))
+                    setStroke((1 * dp).toInt(), Color.parseColor("#5C5C5C"))
                 }
             } else {
                 text = context.getString(R.string.floating_recording_not_enabled)
-                setTextColor(Color.parseColor("#64748B"))
+                setTextColor(Color.parseColor("#727272"))
                 background = GradientDrawable().apply {
-                    setColor(Color.parseColor("#151A24"))
+                    setColor(Color.parseColor("#1A1A1A"))
                     cornerRadius = 10 * dp
-                    setStroke((1 * dp).toInt(), Color.parseColor("#253042"))
+                    setStroke((1 * dp).toInt(), Color.parseColor("#2F2F2F"))
                 }
             }
         }
@@ -299,10 +299,10 @@ class FloatingToggleButton(
         menuOverlayBtn?.apply {
             if (overlayActive) {
                 text = context.getString(R.string.floating_hide_overlay)
-                setTextColor(Color.parseColor("#94A3B8"))
+                setTextColor(Color.parseColor("#A1A1A1"))
             } else {
                 text = context.getString(R.string.floating_show_overlay)
-                setTextColor(Color.parseColor("#38BDF8"))
+                setTextColor(Color.parseColor("#9C9C9C"))
             }
         }
 
@@ -319,9 +319,9 @@ class FloatingToggleButton(
             val pad = (12 * dp).toInt()
             setPadding(pad, pad, pad, pad)
             background = GradientDrawable().apply {
-                setColor(Color.parseColor("#121722"))
+                setColor(Color.parseColor("#171717"))
                 cornerRadius = 16 * dp
-                setStroke((1.5f * dp).toInt(), Color.parseColor("#2A3649"))
+                setStroke((1.5f * dp).toInt(), Color.parseColor("#353535"))
             }
             elevation = 12 * dp
         }
@@ -344,7 +344,7 @@ class FloatingToggleButton(
         val gameTitle = TextView(context).apply {
             text = gameName
             textSize = 13f
-            setTextColor(Color.parseColor("#F1F5F9"))
+            setTextColor(Color.parseColor("#F4F4F4"))
             typeface = Typeface.DEFAULT_BOLD
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
@@ -363,21 +363,21 @@ class FloatingToggleButton(
                 text = "REC"
                 setTextColor(Color.WHITE)
                 background = GradientDrawable().apply {
-                    setColor(Color.parseColor("#DC2626"))
+                    setColor(Color.parseColor("#5C5C5C"))
                     cornerRadius = 8 * dp
                 }
             } else if (isConfigured) {
                 text = context.getString(R.string.floating_ready)
-                setTextColor(Color.parseColor("#4ADE80"))
+                setTextColor(Color.parseColor("#A7A7A7"))
                 background = GradientDrawable().apply {
-                    setColor(Color.parseColor("#143220"))
+                    setColor(Color.parseColor("#272727"))
                     cornerRadius = 8 * dp
                 }
             } else {
                 text = context.getString(R.string.floating_rec_off)
-                setTextColor(Color.parseColor("#94A3B8"))
+                setTextColor(Color.parseColor("#A1A1A1"))
                 background = GradientDrawable().apply {
-                    setColor(Color.parseColor("#1E293B"))
+                    setColor(Color.parseColor("#282828"))
                     cornerRadius = 8 * dp
                 }
             }
@@ -392,7 +392,7 @@ class FloatingToggleButton(
             lp.topMargin = (10 * dp).toInt()
             lp.bottomMargin = (10 * dp).toInt()
             layoutParams = lp
-            setBackgroundColor(Color.parseColor("#1E293B"))
+            setBackgroundColor(Color.parseColor("#282828"))
         }
         root.addView(divider)
 
@@ -407,29 +407,29 @@ class FloatingToggleButton(
 
             if (recording) {
                 text = context.getString(R.string.floating_stop_recording)
-                setTextColor(Color.parseColor("#FCA5A5"))
+                setTextColor(Color.parseColor("#BFBFBF"))
                 val normalBg = GradientDrawable().apply {
-                    setColor(Color.parseColor("#3B151E"))
+                    setColor(Color.parseColor("#212121"))
                     cornerRadius = 10 * dp
-                    setStroke((1 * dp).toInt(), Color.parseColor("#EF4444"))
+                    setStroke((1 * dp).toInt(), Color.parseColor("#777777"))
                 }
                 background = normalBg
             } else if (isConfigured) {
                 text = context.getString(R.string.floating_start_recording)
-                setTextColor(Color.parseColor("#F87171"))
+                setTextColor(Color.parseColor("#999999"))
                 val normalBg = GradientDrawable().apply {
-                    setColor(Color.parseColor("#1E293B"))
+                    setColor(Color.parseColor("#282828"))
                     cornerRadius = 10 * dp
-                    setStroke((1 * dp).toInt(), Color.parseColor("#DC2626"))
+                    setStroke((1 * dp).toInt(), Color.parseColor("#5C5C5C"))
                 }
                 background = normalBg
             } else {
                 text = context.getString(R.string.floating_recording_not_enabled)
-                setTextColor(Color.parseColor("#64748B"))
+                setTextColor(Color.parseColor("#727272"))
                 val normalBg = GradientDrawable().apply {
-                    setColor(Color.parseColor("#151A24"))
+                    setColor(Color.parseColor("#1A1A1A"))
                     cornerRadius = 10 * dp
-                    setStroke((1 * dp).toInt(), Color.parseColor("#253042"))
+                    setStroke((1 * dp).toInt(), Color.parseColor("#2F2F2F"))
                 }
                 background = normalBg
             }
@@ -473,16 +473,16 @@ class FloatingToggleButton(
 
             if (overlayActive) {
                 text = context.getString(R.string.floating_hide_overlay)
-                setTextColor(Color.parseColor("#94A3B8"))
+                setTextColor(Color.parseColor("#A1A1A1"))
             } else {
                 text = context.getString(R.string.floating_show_overlay)
-                setTextColor(Color.parseColor("#38BDF8"))
+                setTextColor(Color.parseColor("#9C9C9C"))
             }
 
             background = GradientDrawable().apply {
-                setColor(Color.parseColor("#1E293B"))
+                setColor(Color.parseColor("#282828"))
                 cornerRadius = 10 * dp
-                setStroke((1 * dp).toInt(), Color.parseColor("#334155"))
+                setStroke((1 * dp).toInt(), Color.parseColor("#3F3F3F"))
             }
 
             setOnClickListener {
@@ -506,12 +506,12 @@ class FloatingToggleButton(
             gravity = Gravity.CENTER
             typeface = Typeface.DEFAULT_BOLD
             text = context.getString(R.string.floating_return_to_app)
-            setTextColor(Color.parseColor("#94A3B8"))
+            setTextColor(Color.parseColor("#A1A1A1"))
 
             background = GradientDrawable().apply {
-                setColor(Color.parseColor("#1E293B"))
+                setColor(Color.parseColor("#282828"))
                 cornerRadius = 10 * dp
-                setStroke((1 * dp).toInt(), Color.parseColor("#334155"))
+                setStroke((1 * dp).toInt(), Color.parseColor("#3F3F3F"))
             }
 
             setOnClickListener {
@@ -534,12 +534,12 @@ class FloatingToggleButton(
             gravity = Gravity.CENTER
             typeface = Typeface.DEFAULT_BOLD
             text = context.getString(R.string.floating_hide_bubble)
-            setTextColor(Color.parseColor("#94A3B8"))
+            setTextColor(Color.parseColor("#A1A1A1"))
 
             background = GradientDrawable().apply {
-                setColor(Color.parseColor("#1E293B"))
+                setColor(Color.parseColor("#282828"))
                 cornerRadius = 10 * dp
-                setStroke((1 * dp).toInt(), Color.parseColor("#334155"))
+                setStroke((1 * dp).toInt(), Color.parseColor("#3F3F3F"))
             }
 
             setOnClickListener {
@@ -558,7 +558,7 @@ class FloatingToggleButton(
             setPadding(0, (6 * dp).toInt(), 0, (2 * dp).toInt())
             textSize = 11f
             gravity = Gravity.CENTER
-            setTextColor(Color.parseColor("#64748B"))
+            setTextColor(Color.parseColor("#727272"))
             text = context.getString(R.string.common_dismiss)
             setOnClickListener {
                 hideMenu()
@@ -572,45 +572,45 @@ class FloatingToggleButton(
     @SuppressLint("ViewConstructor")
     private inner class BubbleView(ctx: Context) : View(ctx) {
         private val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#0F141C")
+            color = Color.parseColor("#131313")
             style = Paint.Style.FILL
             alpha = 235
         }
 
         private val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#00E676")
+            color = Color.WHITE
             style = Paint.Style.STROKE
             strokeWidth = 3f * displayMetrics.density
         }
 
         private val recordingBorderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#FF1744")
+            color = Color.WHITE
             style = Paint.Style.STROKE
             strokeWidth = 3.5f * displayMetrics.density
         }
 
         private val inactiveBorderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#557788")
+            color = Color.parseColor("#6F6F6F")
             style = Paint.Style.STROKE
             strokeWidth = 2f * displayMetrics.density
         }
 
         private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#00E676")
+            color = Color.WHITE
             typeface = Typeface.create("sans-serif-black", Typeface.BOLD)
             textSize = 12f * displayMetrics.scaledDensity
             textAlign = Paint.Align.CENTER
         }
 
         private val recordingTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#FF1744")
+            color = Color.WHITE
             typeface = Typeface.create("sans-serif-black", Typeface.BOLD)
             textSize = 11.5f * displayMetrics.scaledDensity
             textAlign = Paint.Align.CENTER
         }
 
         private val inactiveTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#8899A6")
+            color = Color.parseColor("#959595")
             typeface = Typeface.create("sans-serif-bold", Typeface.BOLD)
             textSize = 11f * displayMetrics.scaledDensity
             textAlign = Paint.Align.CENTER
@@ -644,12 +644,12 @@ class FloatingToggleButton(
                 val textY = cy - ((recordingTextPaint.descent() + recordingTextPaint.ascent()) / 2f)
                 canvas.drawText("REC", cx, textY, recordingTextPaint)
             } else if (overlayActive) {
-                // GREEN border for active overlay
+                // White border for active overlay
                 canvas.drawCircle(cx, cy, radius, borderPaint)
                 val textY = cy - ((textPaint.descent() + textPaint.ascent()) / 2f)
                 canvas.drawText("FPS", cx, textY, textPaint)
             } else {
-                // GREY border for hidden overlay
+                // Grey border for hidden overlay
                 canvas.drawCircle(cx, cy, radius, inactiveBorderPaint)
                 val textY = cy - ((inactiveTextPaint.descent() + inactiveTextPaint.ascent()) / 2f)
                 canvas.drawText("OFF", cx, textY, inactiveTextPaint)

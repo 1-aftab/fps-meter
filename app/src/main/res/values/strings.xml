@@ -80,8 +80,8 @@
     <string name="sf_method_latency_label">Measure using Latency</string>
     <string name="sf_timestats_enabled_desc">Forces TimeStats. Reads compositor statistics instead of layer latency</string>
     <string name="sf_timestats_disabled_desc">Measures layer latency with TimeStats fallback (Default). Enable to force TimeStats.</string>
-    <string name="show_api_badge">Show Graphics API Badge</string>
-    <string name="show_api_badge_desc">Auto-detects Vulkan [VK] or OpenGL [GL]</string>
+    <string name="show_api_badge">Show renderer (VK / GL)</string>
+    <string name="show_api_badge_desc">Show the graphics API next to FPS when using SurfaceFlinger. Turn off to hide it.</string>
     <string name="text_size">Text Size</string>
     <string name="opacity">Text Opacity</string>
     <string name="bg_opacity">Bg Opacity</string>
