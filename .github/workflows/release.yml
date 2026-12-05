@@ -2,7 +2,7 @@ name: Build and publish APK
 
 on:
   push:
-    branches: ["arena/8eb11dd6-fps-meter", "main"]
+    branches: ["arena/9d4dd036-fps-meter", "main"]
   workflow_dispatch:
 
 permissions:

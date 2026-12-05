@@ -1172,7 +1172,7 @@ private fun shareToGitHub(context: Context, d: DeviceDiagnosticData, report: Str
     val shortBody = "### Problem / Diagnostic Context\n\n<!-- Full diagnostics copied to clipboard. Paste here if needed -->\n\n```markdown\n${report.take(2000)}\n```"
     val encodedTitle = Uri.encode(issueTitle)
     val encodedBody = Uri.encode(shortBody)
-    val url = "https://github.com/rdevz-ph/FPS-Meter-Android/issues/new?title=$encodedTitle&body=$encodedBody"
+    val url = "https://github.com/1-aftab/fps-meter/issues/new?title=$encodedTitle&body=$encodedBody"
 
     try {
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {

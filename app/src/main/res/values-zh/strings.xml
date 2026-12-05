@@ -369,9 +369,9 @@
     <string name="bench_acceptable">性能尚可</string>
     <string name="bench_throttling">严重降频</string>
     <string name="bench_device_prefix">设备: %s</string>
-    <string name="bench_footer">FPS Meter for Android • rdevz-ph</string>
+    <string name="bench_footer">Fps Meter</string>
     <string name="share_benchmark_scorecard">分享跑分卡片</string>
-    <string name="bench_share_text">使用 FPS Meter Android 记录的 %1$s 跑分：平均 %2$d FPS，峰值 %3$d FPS，最低 %4$d FPS\nhttps://github.com/rdevz-ph/FPS-Meter-Android</string>
+    <string name="bench_share_text">使用 FPS Meter Android 记录的 %1$s 跑分：平均 %2$d FPS，峰值 %3$d FPS，最低 %4$d FPS\nhttps://github.com/1-aftab/fps-meter</string>
     <string name="bench_card_failed">生成跑分卡片失败: %s</string>
 
     <!-- ViewModel status -->

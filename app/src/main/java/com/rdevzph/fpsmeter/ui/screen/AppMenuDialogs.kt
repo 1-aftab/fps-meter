@@ -36,11 +36,11 @@ import androidx.compose.ui.window.DialogProperties
 import com.rdevzph.fpsmeter.ui.theme.AppThemeMode
 import com.rdevzph.fpsmeter.ui.theme.AppThemeSettings
 
-private const val REPO_URL = "https://github.com/rdevz-ph/FPS-Meter-Android"
-private const val ISSUES_URL = "https://github.com/rdevz-ph/FPS-Meter-Android/issues"
-private const val KOFI_URL = "https://ko-fi.com/romelbrosas"
-private const val BUYMEACOFFEE_URL = "https://buymeacoffee.com/rdevzph"
-private const val RELEASES_URL = "https://github.com/rdevz-ph/FPS-Meter-Android/releases/latest"
+private const val REPO_URL = "https://github.com/1-aftab/fps-meter"
+private const val ISSUES_URL = "https://github.com/1-aftab/fps-meter/issues"
+private const val KOFI_URL = "https://github.com/1-aftab/fps-meter"
+private const val BUYMEACOFFEE_URL = "https://github.com/1-aftab/fps-meter"
+private const val RELEASES_URL = "https://github.com/1-aftab/fps-meter/releases/latest"
 
 private fun openBrowser(context: Context, url: String) {
     try {
@@ -545,7 +545,7 @@ fun DebugBuildWarningDialog(
                                 fontWeight = FontWeight.SemiBold
                             )
                             Text(
-                                "github.com/rdevz-ph/FPS-Meter-Android/releases",
+                                "github.com/1-aftab/fps-meter/releases",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.primary
                             )

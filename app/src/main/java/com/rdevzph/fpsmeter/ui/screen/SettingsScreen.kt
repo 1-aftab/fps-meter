@@ -34,11 +34,11 @@ import com.rdevzph.fpsmeter.ui.theme.AppThemeMode
 import com.rdevzph.fpsmeter.ui.theme.AppThemeSettings
 import com.rdevzph.fpsmeter.util.LocaleHelper
 
-private const val REPO_URL = "https://github.com/rdevz-ph/FPS-Meter-Android"
-private const val ISSUES_URL = "https://github.com/rdevz-ph/FPS-Meter-Android/issues"
-private const val TELEGRAM_URL = "https://t.me/fpsmeterandroid"
-private const val PORTFOLIO_URL = "https://romel-portfolio.vercel.app/"
-private const val PRIVACY_POLICY_URL = "https://rdevz-ph.github.io/FPS-Meter-Android/privacy.html"
+private const val REPO_URL = "https://github.com/1-aftab/fps-meter"
+private const val ISSUES_URL = "https://github.com/1-aftab/fps-meter/issues"
+private const val TELEGRAM_URL = "https://github.com/1-aftab/fps-meter"
+private const val PORTFOLIO_URL = "https://github.com/1-aftab/fps-meter"
+private const val PRIVACY_POLICY_URL = "https://github.com/1-aftab/fps-meterprivacy.html"
 
 private fun openBrowser(context: Context, url: String) {
     try {
@@ -186,40 +186,7 @@ fun SettingsScreen(
                         )
                     }
 
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                        HorizontalDivider(
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
-                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
-                        )
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    onThemeChange(themeSettings.copy(dynamicColor = !themeSettings.dynamicColor))
-                                }
-                                .padding(horizontal = 14.dp, vertical = 8.dp)
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    stringResource(R.string.dynamic_colors),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.SemiBold
-                                )
-                                Text(
-                                    stringResource(R.string.dynamic_colors_desc),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            Switch(
-                                checked = themeSettings.dynamicColor,
-                                onCheckedChange = {
-                                    onThemeChange(themeSettings.copy(dynamicColor = it))
-                                }
-                            )
-                        }
-                    }
+
                 }
             }
 
@@ -381,167 +348,6 @@ fun SettingsScreen(
             }
 
             Spacer(Modifier.height(20.dp))
-
-            // Section 2: Developer Infos
-            SettingsSectionHeader(
-                title = stringResource(R.string.section_developer),
-                icon = Icons.Default.Person
-            )
-
-            Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .clickable { openBrowser(context, PORTFOLIO_URL) }
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(16.dp)
-                ) {
-                    Surface(
-                        shape = RoundedCornerShape(12.dp),
-                        color = MaterialTheme.colorScheme.primaryContainer,
-                        modifier = Modifier.size(44.dp)
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(
-                                imageVector = Icons.Default.Person,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                modifier = Modifier.size(24.dp)
-                            )
-                        }
-                    }
-                    Spacer(Modifier.width(14.dp))
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            "Romel",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            stringResource(R.string.developer_role_short),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-                        contentDescription = stringResource(R.string.content_desc_portfolio),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-            }
-
-            Spacer(Modifier.height(20.dp))
-
-            // Section 3: GitHub, Star & Issue Tracker
-            SettingsSectionHeader(
-                title = stringResource(R.string.section_github),
-                iconPainter = painterResource(R.drawable.ic_github)
-            )
-
-            Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column {
-                    SettingsActionRow(
-                        iconPainter = painterResource(R.drawable.ic_github),
-                        title = stringResource(R.string.github_repository),
-                        subtitle = "github.com/rdevz-ph/FPS-Meter-Android",
-                        onClick = { openBrowser(context, REPO_URL) }
-                    )
-                    HorizontalDivider(
-                        modifier = Modifier.padding(horizontal = 14.dp),
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
-                    )
-                    SettingsActionRow(
-                        iconPainter = painterResource(R.drawable.ic_telegram),
-                        iconTint = Color(0xFF24A1DE),
-                        title = stringResource(R.string.telegram_community),
-                        subtitle = "t.me/fpsmeterandroid",
-                        onClick = { openBrowser(context, TELEGRAM_URL) }
-                    )
-                    HorizontalDivider(
-                        modifier = Modifier.padding(horizontal = 14.dp),
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
-                    )
-                    SettingsActionRow(
-                        icon = Icons.Default.Star,
-                        iconTint = Color(0xFFFFB300),
-                        title = stringResource(R.string.github_star),
-                        subtitle = stringResource(R.string.github_star_desc),
-                        onClick = { openBrowser(context, REPO_URL) }
-                    )
-                    HorizontalDivider(
-                        modifier = Modifier.padding(horizontal = 14.dp),
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
-                    )
-                    SettingsActionRow(
-                        icon = Icons.Default.BugReport,
-                        title = stringResource(R.string.github_report_issue),
-                        subtitle = stringResource(R.string.github_report_issue_desc),
-                        onClick = { openBrowser(context, ISSUES_URL) }
-                    )
-                    HorizontalDivider(
-                        modifier = Modifier.padding(horizontal = 14.dp),
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
-                    )
-                    SettingsActionRow(
-                        icon = Icons.Default.Security,
-                        title = stringResource(R.string.privacy_policy),
-                        subtitle = stringResource(R.string.privacy_policy_desc),
-                        onClick = { openBrowser(context, PRIVACY_POLICY_URL) }
-                    )
-                }
-            }
-
-            Spacer(Modifier.height(20.dp))
-
-            // Section 4: Support & Donation
-            SettingsSectionHeader(
-                title = stringResource(R.string.section_support),
-                icon = Icons.Default.Favorite
-            )
-
-            Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Text(
-                        stringResource(R.string.support_body),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    FilledTonalButton(
-                        onClick = onOpenDonation,
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Favorite,
-                            contentDescription = null,
-                            tint = Color(0xFFE91E63),
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            stringResource(R.string.donate_support),
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
-            }
 
             Spacer(Modifier.height(24.dp))
         }

@@ -70,7 +70,7 @@ internal fun buildChangelogAnnotatedString(
                 }
             }
             issueNum != null -> {
-                val issueUrl = "https://github.com/rdevz-ph/FPS-Meter-Android/issues/$issueNum"
+                val issueUrl = "https://github.com/1-aftab/fps-meter/issues/$issueNum"
                 withLink(LinkAnnotation.Url(issueUrl, linkStyles)) {
                     append("#$issueNum")
                 }
