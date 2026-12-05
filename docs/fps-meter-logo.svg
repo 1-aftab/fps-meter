@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" role="img" aria-label="Fps Meter waveform logo">
+  <rect width="108" height="108" rx="24" fill="#101010"/>
+  <path d="M34 66 L34 42 Q34 36 40 36 L68 36 Q74 36 74 42 L74 66 Q74 72 68 72 L40 72 Q34 72 34 66 Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39 58 L45 58 L49 49 L54 61 L59 46 L63 55 L69 55" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
