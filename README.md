@@ -60,9 +60,9 @@ See [known issues and limitations](KNOWN_ISSUES_AND_LIMITATIONS.md) and the [set
 
 ## Build & releases
 
-The GitHub Actions workflow runs unit tests and publishes an **unsigned, zip-aligned release APK** directly to a GitHub pre-release. It does not use Actions artifacts or GitHub signing secrets. A push to `main` triggers the workflow; manual runs are also available. The workflow needs permission to write repository contents.
+The GitHub Actions workflow runs unit tests, builds an installable **debug-signed APK**, verifies its signature, and publishes it directly to GitHub Releases. It does not use Actions artifacts or GitHub signing secrets. A push to `main` triggers the workflow; manual runs are also available. The workflow needs permission to write repository contents.
 
-Download `Fps-Meter-unsigned.apk`, sign it locally with your own keystore using Android `apksigner` (or a compatible signing app), verify the signature, and upload the signed APK to your own release. An unsigned APK cannot be installed. Keep your keystore safe and reuse it for updates. Switching from an APK signed with a different key requires uninstalling it first and will delete its local data. See the [local signing notes](tutorials/KEYSTORE_SETUP.md).
+Download `Fps-Meter-debug.apk` from the release. It is a debuggable build, not a production-signed release. GitHub runners can use a different debug key each time; installing an update signed with another key requires uninstalling the existing app, which deletes its local data. For consistently signed releases, see the [local signing notes](tutorials/KEYSTORE_SETUP.md).
 
 ### Build locally
 
