@@ -59,7 +59,7 @@ data class OverlaySettings(
     val autoRecordAll: Boolean = false,
     val fpsProvider: FpsProvider = FpsProvider.CHOREOGRAPHER,
     val surfaceFlingerMethod: SurfaceFlingerMethod = SurfaceFlingerMethod.LATENCY,
-    val showGraphicsApi: Boolean = true,
+    val showGraphicsApi: Boolean = false,
     val showBatteryLevel: Boolean = false,
     val showBatteryPower: Boolean = false,
     val showBatteryCurrent: Boolean = true,

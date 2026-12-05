@@ -169,7 +169,7 @@ class FpsOverlayService : Service() {
     private var floatingBubbleAlpha = 0.8f
     private var fpsProvider = FpsProvider.CHOREOGRAPHER
     private var surfaceFlingerMethod = SurfaceFlingerMethod.LATENCY
-    private var showGraphicsApi = true
+    private var showGraphicsApi = false
     private var showBatteryLevel = false
     private var showBatteryPower = false
     private var showBatteryCurrent = true
@@ -790,7 +790,7 @@ class FpsOverlayService : Service() {
         val batteryTemp = batteryMonitor?.getTemperature() ?: 0f
         val batteryLevel = batteryMonitor?.getLevel() ?: -1
 
-        val hasApi = showFps && fpsProvider == FpsProvider.SURFACE_FLINGER && showGraphicsApi && detectedGraphicsApi != GraphicsApi.UNKNOWN
+        val hasApi = com.rdevzph.fpsmeter.model.shouldShowRendererBadge(showFps, fpsProvider, showGraphicsApi) && detectedGraphicsApi != GraphicsApi.UNKNOWN
         val hasMs = showFps && showMs && fps > 0
         val hasCpu = showCpuTemp
         val hasGpu = showGpuTemp
@@ -1701,7 +1701,7 @@ class FpsOverlayService : Service() {
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle(getString(R.string.app_name))
             .setContentText(statusText)
-            .setSmallIcon(R.mipmap.ic_launcher_foreground)
+            .setSmallIcon(R.drawable.ic_launcher_foreground)
             .setContentIntent(tapIntent)
             .addAction(0, toggleLabel, toggleIntent)
             .addAction(0, getString(R.string.notif_action_stop), stopIntent)

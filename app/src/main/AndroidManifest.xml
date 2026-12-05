@@ -88,7 +88,7 @@
         <!-- Quick Settings Tile Service -->
         <service
             android:name=".overlay.FpsTileService"
-            android:icon="@mipmap/ic_launcher_foreground"
+            android:icon="@drawable/ic_launcher_foreground"
             android:label="@string/quick_settings_tile_label"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:exported="true">

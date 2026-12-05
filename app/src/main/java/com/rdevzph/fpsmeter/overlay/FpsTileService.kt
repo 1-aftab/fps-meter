@@ -76,7 +76,7 @@ class FpsTileService : TileService() {
 
         tile.state = if (isRunning) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.label = getString(R.string.quick_settings_tile_label)
-        tile.icon = Icon.createWithResource(this, R.mipmap.ic_launcher_foreground)
+        tile.icon = Icon.createWithResource(this, R.drawable.ic_launcher_foreground)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             tile.subtitle = if (isRunning) getString(R.string.common_active) else getString(R.string.tile_tap_to_start)

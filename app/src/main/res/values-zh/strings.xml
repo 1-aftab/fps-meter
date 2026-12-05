@@ -80,8 +80,8 @@
     <string name="sf_method_latency_label">使用延迟测量 (Latency)</string>
     <string name="sf_timestats_enabled_desc">强制使用 TimeStats。直接读取系统合成器统计信息，而非图层延迟</string>
     <string name="sf_timestats_disabled_desc">测量图层延迟，若不支持则自动回退（默认）。开启以强制使用 TimeStats。</string>
-    <string name="show_api_badge">显示图形 API 标识</string>
-    <string name="show_api_badge_desc">自动检测 Vulkan [VK] 或 OpenGL [GL]</string>
+    <string name="show_api_badge">显示渲染器 (VK / GL)</string>
+    <string name="show_api_badge_desc">使用 SurfaceFlinger 时在帧率旁显示图形 API。关闭即可隐藏。</string>
     <string name="text_size">文字大小</string>
     <string name="opacity">文字不透明度</string>
     <string name="bg_opacity">背景不透明度</string>
