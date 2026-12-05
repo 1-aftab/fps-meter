@@ -60,11 +60,9 @@ See [known issues and limitations](KNOWN_ISSUES_AND_LIMITATIONS.md) and the [set
 
 ## Build & releases
 
-The GitHub Actions workflow runs unit tests and publishes the APK directly to GitHub Releases, without uploading Actions artifacts. A push to `main` triggers the workflow; manual runs are also available. It needs permission to write repository contents.
+The GitHub Actions workflow runs unit tests and publishes an **unsigned, zip-aligned release APK** directly to a GitHub pre-release. It does not use Actions artifacts or GitHub signing secrets. A push to `main` triggers the workflow; manual runs are also available. The workflow needs permission to write repository contents.
 
-Once your signing secrets are configured, the workflow produces a release-signed `Fps-Meter-release.apk` using the same key on every run. Until then, it produces a debug-signed `Fps-Meter-debug.apk` instead. See the [Termux signing guide](tutorials/KEYSTORE_SETUP.md) to set up your own key.
-
-> **Signing:** The existing APKs are debug-signed and may use different keys. Switching to a release-signed build normally requires uninstalling the old APK, which deletes local app data. Back up your release key: losing it prevents future updates signed with the same identity.
+Download `Fps-Meter-unsigned.apk`, sign it locally with your own keystore using Android `apksigner` (or a compatible signing app), verify the signature, and upload the signed APK to your own release. An unsigned APK cannot be installed. Keep your keystore safe and reuse it for updates. Switching from an APK signed with a different key requires uninstalling it first and will delete its local data. See the [local signing notes](tutorials/KEYSTORE_SETUP.md).
 
 ### Build locally
 

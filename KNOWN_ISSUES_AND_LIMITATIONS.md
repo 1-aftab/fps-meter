@@ -14,10 +14,6 @@ On some Android devices, the operating system or aggressive OEM background memor
 > **FPS Meter**  
 > Not working. Tap for info.
 
-<p align="center">
-  <img src="./screenshots/accessibility-stopped.png" alt="Accessibility Service Not Working" width="450" />
-</p>
-
 ### Why Toggling Settings Alone Does Not Always Work
 
 When Android terminates an accessibility service unexpectedly, the system server places the component into an internal crashed list. Simply toggling the service off and on inside Android Accessibility Settings may leave this dead state lingering in the system server. As a result, the service may remain non-responsive or get stuck in a re-enable loop where auto-start fails to detect foreground games.
@@ -27,10 +23,6 @@ When Android terminates an accessibility service unexpectedly, the system server
 Completely force stopping the application purges dead service records from the Android system server, allowing the service to bind cleanly when reopened.
 
 FPS Meter includes a guided recovery dialog when this state is detected:
-
-<p align="center">
-  <img src="./screenshots/accessibility-malfunction.png" alt="Accessibility Recovery Dialog" width="360" />
-</p>
 
 #### Recovery Steps:
 

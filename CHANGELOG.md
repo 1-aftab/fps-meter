@@ -251,7 +251,6 @@ Requested in upstream issue 47.
 - **TopAppBar Overflow Menu**: Added top-bar options menu with About dialog, dedicated Settings screen navigation, and Support & Donation chooser.
 - **Battery Percentage Overlay Metric**: Added real-time remaining battery percentage readout (`BAT xx%`) to the HUD overlay for fullscreen gaming sessions (as requested in upstream issue 7).
 - **Unified Battery Telemetry**: Automatically merges battery temperature and remaining charge percentage into a compact single indicator `BAT <temp> (<level>)` when both metrics are enabled.
-- **Support & Donation Chooser**: Integrated dialog supporting Ko-fi (`romelbrosas`) and Buy Me a Coffee (`rdevzph`) platforms.
 
 ---
 
@@ -327,7 +326,6 @@ Requested in upstream issue 47.
 ## v1.5 - 2026-09-02
 
 ### Added
-- **Fastlane Metadata Structure**: Added structured fastlane metadata and full historical changelogs (1 to 6) in `fastlane/metadata/android/en-US/` for F-Droid repository indexing.
 
 ### Changed
 - **Updated Shizuku Documentation**: Clarified Shizuku integration in app settings to highlight privileged real game FPS monitoring via SurfaceFlinger alongside permission management.
