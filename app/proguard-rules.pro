@@ -20,14 +20,14 @@
 -dontwarn dev.rikka.shizuku.**
 
 # Android Components & Background Services
--keep class com.rdevzph.fpsmeter.service.** { *; }
--keep class com.rdevzph.fpsmeter.overlay.** { *; }
--keep class com.rdevzph.fpsmeter.accessibility.** { *; }
--keep class com.rdevzph.fpsmeter.crash.** { *; }
+-keep class com.aftab.fpsmeter.service.** { *; }
+-keep class com.aftab.fpsmeter.overlay.** { *; }
+-keep class com.aftab.fpsmeter.accessibility.** { *; }
+-keep class com.aftab.fpsmeter.crash.** { *; }
 
 # Models & Settings
--keep class com.rdevzph.fpsmeter.model.** { *; }
--keepclassmembers class com.rdevzph.fpsmeter.viewmodel.OverlaySettings** { *; }
+-keep class com.aftab.fpsmeter.model.** { *; }
+-keepclassmembers class com.aftab.fpsmeter.viewmodel.OverlaySettings** { *; }
 
 # AndroidX Lifecycle & ViewModel
 -keep class * extends androidx.lifecycle.ViewModel {

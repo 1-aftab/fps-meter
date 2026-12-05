@@ -75,7 +75,7 @@ If you are comfortable editing Kotlin code, you can also add your language to th
    ```xml
    <string name="language_spanish">Español</string>
    ```
-2. **Add language constant to `app/src/main/java/com/rdevzph/fpsmeter/util/LocaleHelper.kt`:**
+2. **Add language constant to `app/src/main/java/com/aftab/fpsmeter/util/LocaleHelper.kt`:**
    ```kotlin
    const val LANG_SPANISH = "es"
    ```
@@ -88,7 +88,7 @@ If you are comfortable editing Kotlin code, you can also add your language to th
        else -> return base
    }
    ```
-3. **Add option to `app/src/main/java/com/rdevzph/fpsmeter/ui/screen/SettingsScreen.kt`:**
+3. **Add option to `app/src/main/java/com/aftab/fpsmeter/ui/screen/SettingsScreen.kt`:**
    ```kotlin
    val languageOptions = listOf(
        LocaleHelper.LANG_SYSTEM to R.string.language_system,

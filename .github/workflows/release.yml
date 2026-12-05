@@ -1,15 +1,15 @@
-name: Build and publish APK
+name: Build unsigned pre-release APK
 
 on:
   push:
-    branches: ["arena/b2f21dc9-fps-meter", "main"]
+    branches: ["arena/c9630274-fps-meter", "main"]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,77 +17,29 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Configure signing
-        id: signing
-        env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      - name: Run unit tests and build unsigned release
+        run: bash ./gradlew --no-daemon testDebugUnitTest assembleRelease
+      - name: Align and check the unsigned APK
         run: |
           set -eu
-          if [ -z "$KEYSTORE_BASE64" ] && [ -z "$KEYSTORE_PASSWORD" ] && [ -z "$KEY_ALIAS" ] && [ -z "$KEY_PASSWORD" ]; then
-            echo 'mode=debug' >> "$GITHUB_OUTPUT"
-          elif [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
-            echo '::error::Set all four signing secrets, or remove all four to use a debug-signed build.'
+          tools_dir="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          test -x "$tools_dir/zipalign"
+          test -x "$tools_dir/apksigner"
+          "$tools_dir/zipalign" -P 16 -f 4 app/build/outputs/apk/release/app-release-unsigned.apk Fps-Meter-unsigned.apk
+          "$tools_dir/zipalign" -c -P 16 4 Fps-Meter-unsigned.apk
+          if "$tools_dir/apksigner" verify Fps-Meter-unsigned.apk; then
+            echo '::error::Expected an unsigned APK, but a valid signature was found.'
             exit 1
-          else
-            printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/fpsmeter-release.jks"
-            test -s "$RUNNER_TEMP/fpsmeter-release.jks"
-            echo 'mode=release' >> "$GITHUB_OUTPUT"
           fi
-      - name: Run unit tests
-        run: bash ./gradlew --no-daemon testDebugUnitTest
-      - name: Build signed release APK
-        if: steps.signing.outputs.mode == 'release'
-        env:
-          KEYSTORE_FILE: ${{ runner.temp }}/fpsmeter-release.jks
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          set -eu
-          bash ./gradlew --no-daemon assembleRelease
-          cp app/build/outputs/apk/release/app-release.apk Fps-Meter-release.apk
-      - name: Verify release signing without publishing a test key
-        if: steps.signing.outputs.mode == 'debug'
-        env:
-          KEYSTORE_FILE: ${{ runner.temp }}/fpsmeter-test.jks
-          KEYSTORE_PASSWORD: ephemeral-test-password
-          KEY_ALIAS: test
-          KEY_PASSWORD: ephemeral-test-password
-        run: |
-          set -eu
-          keytool -genkeypair -keystore "$KEYSTORE_FILE" -storetype PKCS12 \
-            -storepass "$KEYSTORE_PASSWORD" -keypass "$KEY_PASSWORD" -alias "$KEY_ALIAS" \
-            -keyalg RSA -keysize 2048 -validity 1 -dname 'CN=Temporary CI Test'
-          bash ./gradlew --no-daemon assembleRelease
-          test -s app/build/outputs/apk/release/app-release.apk
-          rm -f "$KEYSTORE_FILE"
-      - name: Build debug APK when signing is not configured
-        if: steps.signing.outputs.mode == 'debug'
-        run: |
-          set -eu
-          bash ./gradlew --no-daemon assembleDebug
-          cp app/build/outputs/apk/debug/app-debug.apk Fps-Meter-debug.apk
-      - name: Publish APK directly to GitHub Releases
+      - name: Publish unsigned APK directly to a pre-release
         env:
           GH_TOKEN: ${{ github.token }}
           COMMIT: ${{ github.sha }}
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
-          SIGNING_MODE: ${{ steps.signing.outputs.mode }}
         run: |
           set -eu
-          tag="build-${RUN_ID}-${RUN_ATTEMPT}"
-          if [ "$SIGNING_MODE" = release ]; then
-            apk=Fps-Meter-release.apk
-            notes="Release-signed APK for commit $COMMIT. Package: com.aftab.fpsmeter."
-          else
-            apk=Fps-Meter-debug.apk
-            notes="Debug-signed APK for commit $COMMIT. Debug keys can differ between builds; installing an update may require uninstalling the previous version. Package: com.aftab.fpsmeter."
-          fi
-          gh release create "$tag" "$apk" --target "$COMMIT" --title "Fps Meter $tag" --notes "$notes"
-      - name: Remove signing key
-        if: always()
-        run: rm -f "$RUNNER_TEMP/fpsmeter-release.jks" "$RUNNER_TEMP/fpsmeter-test.jks"
+          tag="unsigned-${RUN_ID}-${RUN_ATTEMPT}"
+          gh release create "$tag" Fps-Meter-unsigned.apk --target "$COMMIT" --prerelease \
+            --title "Fps Meter unsigned pre-release $tag" \
+            --notes "Unsigned, zip-aligned release APK for commit $COMMIT. Sign and verify it locally before installation. Package: com.aftab.fpsmeter."

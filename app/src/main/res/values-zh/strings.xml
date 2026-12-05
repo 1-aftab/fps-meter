@@ -33,7 +33,7 @@
     <string name="subtitle_history">性能会话记录</string>
 
     <!-- Splash -->
-    <string name="app_by_author">作者 rdevz-ph</string>
+    <string name="app_by_author">Fps Meter</string>
 
     <!-- Shizuku card -->
     <string name="shizuku_optional">Shizuku（可选）</string>
@@ -134,8 +134,8 @@
     <string name="how_it_works_body">FPS 可通过两种不同的方式测量：\n\n• Choreographer（默认）：以极低开销采样驱动显示刷新的 Android vsync 信号。\n• SurfaceFlinger（Shizuku）：直接从 Android 合成器采样真实帧呈现缓冲区。自动检测运行中的游戏使用 Vulkan 还是 OpenGL ES（例如原神、鸣潮）以测量真实游戏帧率。\n\n• 温度监控：通过标准系统广播显示电池温度，并通过 Shizuku 特权 Thermal HAL 访问查询实时 SoC（CPU/GPU）温度。\n• 位置：拖动计数器或使用快捷预设将其吸附到任意角落。\n• 自动颜色：数值根据性能（60/45/30 FPS）动态改变颜色。\n• 权限：手动或通过 Shizuku 授予悬浮窗权限，实现无缝设置。</string>
 
     <!-- Developer card -->
-    <string name="developer_role">rdevz-ph • 首席开发者</string>
-    <string name="developer_role_short">rdevz-ph（首席开发者）</string>
+    <string name="developer_role">Fps Meter</string>
+    <string name="developer_role_short">Fps Meter</string>
     <string name="button_website">官网</string>
     <string name="button_github_profile">GitHub 主页</string>
     <string name="built_with_passion">用心为玩家打造</string>
@@ -371,7 +371,7 @@
     <string name="bench_device_prefix">设备: %s</string>
     <string name="bench_footer">Fps Meter</string>
     <string name="share_benchmark_scorecard">分享跑分卡片</string>
-    <string name="bench_share_text">使用 FPS Meter Android 记录的 %1$s 跑分：平均 %2$d FPS，峰值 %3$d FPS，最低 %4$d FPS\nhttps://github.com/1-aftab/fps-meter</string>
+    <string name="bench_share_text">使用 Fps Meter 记录的 %1$s 跑分：平均 %2$d FPS，峰值 %3$d FPS，最低 %4$d FPS\nhttps://github.com/1-aftab/fps-meter</string>
     <string name="bench_card_failed">生成跑分卡片失败: %s</string>
 
     <!-- ViewModel status -->

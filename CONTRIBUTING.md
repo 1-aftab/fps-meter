@@ -94,7 +94,7 @@ To build and work on the project locally:
 1. Clone the repository:
    ```bash
    git clone https://github.com/1-aftab/fps-meter.git
-   cd FPS-Meter-Android
+   cd fps-meter
    ```
 2. Build the debug APK:
    ```bash

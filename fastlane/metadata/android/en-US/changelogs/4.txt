@@ -1,7 +1,0 @@
-- Minimalist 2-color precision tachometer app icon.
-- Quick Settings Tile: Toggle the FPS overlay directly from the notification shade.
-- Floating Assistive Bubble: Draggable overlay bubble for 1-tap counter toggle.
-- Auto On/Off: Automatically start/stop overlay when target games launch or close.
-- App Selector: Searchable dialog with filter chips to pick auto-start games.
-- Immediate accessibility permission detection on resume.
-- Notification controls: Added Hide, Show, and Stop actions.
