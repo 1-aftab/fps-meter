@@ -1,7 +1,7 @@
 package com.rdevzph.fpsmeter.overlay
 
 /**
- * This code is the property of Romel Brosas (https://github.com/rdevz-ph/FPS-Meter-Android).
+ * This code is the property of Romel Brosas.
  * If you modify or reuse this code, please give appropriate credit to the author.
  */
 

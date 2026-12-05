@@ -4,37 +4,37 @@ All notable changes to the FPS Meter project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [v4.0] - 2026-11-24
+## v4.0 - 2026-11-24
 
 ### Added
-- Added fixes for GPU load showing `--%` on Qualcomm Adreno devices in Root and Shizuku modes by reading KGSL busy percentage through privileged shell ([#69](https://github.com/rdevz-ph/FPS-Meter-Android/issues/69)).
+- Added fixes for GPU load showing `--%` on Qualcomm Adreno devices in Root and Shizuku modes by reading KGSL busy percentage through privileged shell (upstream issue 69).
 - Added direct and privileged sysfs GPU load reading for MediaTek GED devices, falling back to dumpsys gpu only when sysfs is unavailable.
-- Added fixes for inaccurate RAM readings showing 100% available and 0 GB used on custom ROMs and virtual memory setups by reading kernel memory info and preventing available memory from exceeding total memory ([#69](https://github.com/rdevz-ph/FPS-Meter-Android/issues/69)).
+- Added fixes for inaccurate RAM readings showing 100% available and 0 GB used on custom ROMs and virtual memory setups by reading kernel memory info and preventing available memory from exceeding total memory (upstream issue 69).
 - Updated Device Diagnostics to detect and show direct sysfs GPU load readings for both MediaTek GED and Qualcomm KGSL hardware.
 
 ---
 
-## [v3.9] - 2026-11-24
+## v3.9 - 2026-11-24
 
 ### Added
-- Added CPU Load (%) and GPU Load (%) toggles in Display Elements to show live CPU utilization and GPU activity on both the Pill and RTSS overlays ([#59](https://github.com/rdevz-ph/FPS-Meter-Android/issues/59)).
-- Added a Hide Floating Bubble button to the assistive popup menu so you can dismiss the floating assistive bubble and its dialog at the same time ([#67](https://github.com/rdevz-ph/FPS-Meter-Android/issues/67)).
+- Added CPU Load (%) and GPU Load (%) toggles in Display Elements to show live CPU utilization and GPU activity on both the Pill and RTSS overlays (upstream issue 59).
+- Added a Hide Floating Bubble button to the assistive popup menu so you can dismiss the floating assistive bubble and its dialog at the same time (upstream issue 67).
 - Added raw CPU and GPU load readings to Device Diagnostics and include them in diagnostic reports and exported thermal dumps.
 
 ---
 
-## [v3.8] - 2026-11-22
+## v3.8 - 2026-11-22
 
 ### Added
-- Added a bubble opacity slider under Floating Assistive Bubble in Quick Access settings to adjust the transparency of the floating on-screen bubble, including its inactive OFF state ([#65](https://github.com/rdevz-ph/FPS-Meter-Android/issues/65)).
+- Added a bubble opacity slider under Floating Assistive Bubble in Quick Access settings to adjust the transparency of the floating on-screen bubble, including its inactive OFF state (upstream issue 65).
 - Added dynamic Celsius scale labels with degree symbols to the right vertical axis of the temperature chart in game analytics.
 
 ---
 
-## [v3.7] - 2026-11-21
+## v3.7 - 2026-11-21
 
 ### Added
-- Added a game analytics screen in History with a ten-metric summary card, an interactive framerate and temperature chart, and a frame time chart ([#62](https://github.com/rdevz-ph/FPS-Meter-Android/issues/62)).
+- Added a game analytics screen in History with a ten-metric summary card, an interactive framerate and temperature chart, and a frame time chart (upstream issue 62).
 - Added a CSV export button in game analytics to save performance records to local storage or share them with other applications.
 
 ### Fixed
@@ -42,10 +42,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
-## [v3.6] - 2026-11-16
+## v3.6 - 2026-11-16
 
 ### Added
-- **Swap (Virtual RAM) Overlay**: Added a Swap (Virtual RAM) overlay toggle under the RAM Overlays section with usage percentage and GB or MB unit formatting ([#53](https://github.com/rdevz-ph/FPS-Meter-Android/issues/53)).
+- **Swap (Virtual RAM) Overlay**: Added a Swap (Virtual RAM) overlay toggle under the RAM Overlays section with usage percentage and GB or MB unit formatting (upstream issue 53).
 - **Root and Privileged Diagnostics**: Extended Device Diagnostics to show the active operating mode (Root vs Shizuku), detected root manager (KernelSU, APatch, Magisk, or SuperSU), su binary location, and version for easier debugging.
 
 ### Fixed
@@ -53,62 +53,62 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
-## [v3.5] - 2026-11-16
+## v3.5 - 2026-11-16
 
 ### Added
 - **Root Mode**: Added a Root Mode toggle in App Settings with automatic root binary detection, allowing rooted devices to run privileged SurfaceFlinger FPS and hardware thermals without Shizuku.
 - **Dedicated RAM Overlays & Unit Selection**: Added a dedicated RAM Overlays section with separate toggles for Available RAM and Used RAM alongside their percentages, and an option to switch between GB and MB units.
 
 ### Fixed
-- **Android 9 Text View Crash**: Fixed a crash on Android 9 caused by an unsupported text view method ([#52](https://github.com/rdevz-ph/FPS-Meter-Android/issues/52)).
+- **Android 9 Text View Crash**: Fixed a crash on Android 9 caused by an unsupported text view method (upstream issue 52).
 
 ---
 
-## [v3.4] - 2026-11-13
+## v3.4 - 2026-11-13
 
 ### Added
 - **Battery Current (mA) Toggle**: Added a Battery Current (mA) toggle under Battery Wattage in Overlay settings so you can hide the milliamperes value and show only watts.
 - **Auto-Hide Bubble & Double-Tap Overlay**: Added an Auto-Hide Bubble & Double-Tap Overlay option under Floating Assistive Bubble in Settings to hide the green floating bubble while the overlay is visible and let you double-tap the stats overlay to collapse it back into the floating bubble.
 - **Show Chip Name Toggle**: Added a Show Chip Name toggle below Overlay Style when RTSS is selected so you can hide the processor name header at the top of the overlay.
 
-Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
+Requested in upstream issue 47.
 
 ---
 
-## [v3.3] - 2026-11-11
+## v3.3 - 2026-11-11
 
 ### Added
 - **SurfaceFlinger TimeStats Fallback**: Added SurfaceFlinger TimeStats fallback when Latency does not work, with an option in Overlay settings to force TimeStats directly.
 - **Show FPS Toggle**: Added an option in Overlay settings to disable the FPS meter and automatically hide FPS provider settings, allowing users to show only hardware thermals, battery wattage, and RAM telemetry.
 
 ### Fixed
-- **Single-Line Overlay Wrapping**: Fixed an issue where the single-line overlay wrapped onto a second line on tablets and wide displays ([#43](https://github.com/rdevz-ph/FPS-Meter-Android/issues/43)).
+- **Single-Line Overlay Wrapping**: Fixed an issue where the single-line overlay wrapped onto a second line on tablets and wide displays (upstream issue 43).
 
 ---
 
-## [v3.2] - 2026-11-10
+## v3.2 - 2026-11-10
 
 ### Added
-- **Battery Power Output (Watts and Current)**: Added an option in Overlay settings to show live power consumption in watts and charging or discharging current in milliamperes (for example, -0.7W (-70mA) during battery use or +2.5W (+650mA) while charging) ([#38](https://github.com/rdevz-ph/FPS-Meter-Android/issues/38)).
+- **Battery Power Output (Watts and Current)**: Added an option in Overlay settings to show live power consumption in watts and charging or discharging current in milliamperes (for example, -0.7W (-70mA) during battery use or +2.5W (+650mA) while charging) (upstream issue 38).
 - **Battery Diagnostics Telemetry**: Added a snapshot of battery wattage, voltage, and raw current telemetry to Device Diagnostics and report exports.
-- **Start on Boot**: Added a Start on Boot toggle under the Settings screen to automatically start the overlay when your device finishes powering on ([#42](https://github.com/rdevz-ph/FPS-Meter-Android/issues/42)).
+- **Start on Boot**: Added a Start on Boot toggle under the Settings screen to automatically start the overlay when your device finishes powering on (upstream issue 42).
 
 ### Fixed
-- **Floating Toolbar Keyboard Overlap**: Fixed an issue where the bottom floating navigation toolbar remained visible and overlapped the on-screen keyboard while typing ([#41](https://github.com/rdevz-ph/FPS-Meter-Android/issues/41)).
+- **Floating Toolbar Keyboard Overlap**: Fixed an issue where the bottom floating navigation toolbar remained visible and overlapped the on-screen keyboard while typing (upstream issue 41).
 - **In-Game Graphics API Switching**: Fixed an issue where games that switch dynamically between OpenGL and Vulkan (such as loading from game menus into 3D scenes) caused the FPS counter to stop updating.
 - **Auto-Start Service Cleanup**: Turning off Auto-Start on Target Apps now automatically disables and clears the Accessibility Service when Shizuku is granted.
 
 ---
 
-## [v3.1] - 2026-10-31
+## v3.1 - 2026-10-31
 
 ### Fixed
-- **Floating Assistive Menu Landscape Crash**: Fixed a crash where tapping the floating assistive bubble while playing games in landscape mode threw an empty range error ([#30](https://github.com/rdevz-ph/FPS-Meter-Android/issues/30)).
+- **Floating Assistive Menu Landscape Crash**: Fixed a crash where tapping the floating assistive bubble while playing games in landscape mode threw an empty range error (upstream issue 30).
 - **Landscape Viewport Scrolling in Games and History**: Fixed an issue where the Games manager and History logs could not scroll when the phone was in landscape orientation.
 
 ---
 
-## [v3.0] - 2026-10-16
+## v3.0 - 2026-10-16
 
 ### Added
 - **MSI Afterburner Style (RTSS) Overlay**: Added a new hardware overlay layout inspired by MSI Afterburner (RTSS), accessible via the Overlay Style setting.
@@ -124,7 +124,7 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 
 ---
 
-## [v2.9-hotfix] - 2026-10-15
+## v2.9-hotfix - 2026-10-15
 
 ### Fixed
 - **Overlay Auto-Hide on App Resume**: Fixed an issue where the overlay briefly appeared and then stopped when returning to a target app or game from the home screen or recent apps screen.
@@ -136,7 +136,7 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 
 ---
 
-## [v2.9] - 2026-10-14
+## v2.9 - 2026-10-14
 
 ### Added
 - **Accessibility Deadlock Recovery**: Added a force stop and reset guided flow to purge dead binders from Android system server when the accessibility service gets stuck in a disabled or crashed loop.
@@ -148,7 +148,7 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 
 ---
 
-## [v2.8] - 2026-10-12
+## v2.8 - 2026-10-12
 
 ### Added
 - **Single-Line Overlay Mode**: Added a toggle in Overlay settings to display all performance, thermal, and RAM metrics on a single horizontal line, designed for tablets, wide screens, and landscape gaming.
@@ -159,7 +159,7 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 
 ---
 
-## [v2.8-beta] - 2026-10-11
+## v2.8-beta - 2026-10-11
 
 ### Added
 - **Third-Line RAM Overlay**: Added real-time available memory in gigabytes alongside occupied RAM percentage on a third overlay line, with an in-app toggle and responsive preview.
@@ -171,7 +171,7 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 
 ---
 
-## [v2.7] - 2026-10-07
+## v2.7 - 2026-10-07
 
 ### Added
 - **In-App Changelog Bottom Sheet**: Added a Material 3 bottom sheet that automatically displays release highlights when the app opens after an update, with an expandable section for historical releases and manual access through the top overflow menu.
@@ -185,7 +185,7 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 
 ---
 
-## [v2.6] - 2026-10-04
+## v2.6 - 2026-10-04
 
 ### Added
 - **Scorecard Live Preview Dialog**: Added an interactive live preview dialog in History before sharing benchmark cards, displaying the generated dark-themed scorecard image with a one-tap Share button.
@@ -199,7 +199,7 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 
 ---
 
-## [v2.5] - 2026-10-04
+## v2.5 - 2026-10-04
 
 ### Added
 - **Splash Screen Version & Build Indicator**: Added real-time version name and build number display (v2.5) anchored at the bottom of the startup splash screen with system navigation bar insets.
@@ -209,7 +209,7 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 
 ---
 
-## [v2.4] - 2026-10-03
+## v2.4 - 2026-10-03
 
 ### Added
 - **Material 3 Expressive Floating Toolbar**: Modernized bottom navigation with a floating toolbar that sits directly above scrollable screen content with natural elevation and shadow effects.
@@ -223,19 +223,19 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 
 ---
 
-## [v2.3] - 2026-10-01
+## v2.3 - 2026-10-01
 
 ### Added
-- **Internationalization (i18n) & Simplified Chinese Localization**: Extracted all user-facing strings into resource files and added comprehensive Simplified Chinese (`values-zh`) translations ([#12](https://github.com/rdevz-ph/FPS-Meter-Android/pull/12)). Special thanks to [@CH-Hu-Bill](https://github.com/CH-Hu-Bill).
+- **Internationalization (i18n) & Simplified Chinese Localization**: Extracted all user-facing strings into resource files and added comprehensive Simplified Chinese (`values-zh`) translations (upstream issue 12). Special thanks to [@CH-Hu-Bill](https://github.com/CH-Hu-Bill).
 - **In-App Language Switcher**: Added a dedicated Language section to the Settings screen with options for System Default, English, and Simplified Chinese (简体中文). Changing the language dynamically applies to the application and background service contexts (`attachBaseContext`) immediately.
 - **Text Overflow & Layout Fixes**: Added single-line limits and ellipsis truncation across title bars and status labels, plus horizontal scrolling for session card chips in the History screen to prevent text clipping across languages.
 
 ---
 
-## [v2.2] - 2026-09-22
+## v2.2 - 2026-09-22
 
 ### Added
-- **Independent Overlay Background Opacity**: Configure the HUD background pill opacity (from 0% glass/transparent to 100% solid dark) independently from text and metrics ([#9](https://github.com/rdevz-ph/FPS-Meter-Android/issues/9)). Text remains 100% sharp, opaque, and legible regardless of background opacity level.
+- **Independent Overlay Background Opacity**: Configure the HUD background pill opacity (from 0% glass/transparent to 100% solid dark) independently from text and metrics (upstream issue 9). Text remains 100% sharp, opaque, and legible regardless of background opacity level.
 - **Dual Opacity Sliders**: Added separate "Opacity" (overall text transparency) and "Bg Opacity" (background pill transparency) controls directly in the Overlay Settings panel.
 - **Games Screen Shimmer Skeleton Loading**: Integrated smooth animated shimmer skeleton placeholders that display while the installed launcher applications list is being loaded.
 - **Lazy-Loaded App List**: Deferred querying installed launcher applications until the user switches to the Games tab, improving initial app startup performance.
@@ -243,19 +243,19 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 
 ---
 
-## [v2.1] - 2026-09-21
+## v2.1 - 2026-09-21
 
 ### Added
 - **Dark AMOLED Theme**: Pure pitch-black theme (`#000000`) specifically tailored for OLED and AMOLED displays to maximize contrast, reduce power consumption, and elevate visual immersion.
 - **Dedicated Settings Screen**: Full-page Settings view with theme mode selection (System / Dark / Light), Dark AMOLED toggle switch, Dynamic Colors toggle (Android 12+), developer profile, and project links.
 - **TopAppBar Overflow Menu**: Added top-bar options menu with About dialog, dedicated Settings screen navigation, and Support & Donation chooser.
-- **Battery Percentage Overlay Metric**: Added real-time remaining battery percentage readout (`BAT xx%`) to the HUD overlay for fullscreen gaming sessions (as requested in [#7](https://github.com/rdevz-ph/FPS-Meter-Android/issues/7)).
+- **Battery Percentage Overlay Metric**: Added real-time remaining battery percentage readout (`BAT xx%`) to the HUD overlay for fullscreen gaming sessions (as requested in upstream issue 7).
 - **Unified Battery Telemetry**: Automatically merges battery temperature and remaining charge percentage into a compact single indicator `BAT <temp> (<level>)` when both metrics are enabled.
 - **Support & Donation Chooser**: Integrated dialog supporting Ko-fi (`romelbrosas`) and Buy Me a Coffee (`rdevzph`) platforms.
 
 ---
 
-## [v2.0] - 2026-09-12
+## v2.0 - 2026-09-12
 
 ### Added
 - **Auto-Record All Games (QoL Option)**: Added a master toggle on the Games screen to automatically record FPS performance sessions for any active game or launched app without requiring per-game list configuration.
@@ -269,7 +269,7 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 
 ---
 
-## [v1.9] - 2026-09-09
+## v1.9 - 2026-09-09
 
 ### Added
 - **Material 3 Bottom Navigation**: Redesigned core app navigation with Material 3 Navigation Bar featuring dedicated tabs: **Overlay** (appearance and live adjustments), **Games** (target games management and recording configuration), and **History** (FPS session logs).
@@ -286,7 +286,7 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 
 ---
 
-## [v1.8] - 2026-09-07
+## v1.8 - 2026-09-07
 
 ### Security & Privacy
 - **Hardened Package Visibility**: Removed broad `android.permission.QUERY_ALL_PACKAGES` permission following the principle of least privilege. The app now relies exclusively on the targeted `<queries>` launcher-intent filter (`Intent.ACTION_MAIN` + `Intent.CATEGORY_LAUNCHER`) for discovering user-installed games and apps for Auto-start.
@@ -298,7 +298,7 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 
 ---
 
-## [v1.7] - 2026-09-07
+## v1.7 - 2026-09-07
 
 ### Added
 - **Dedicated CPU & GPU Temperature Telemetry**: Added independent switches in Display Settings to monitor CPU and GPU silicon temperatures individually on the overlay.
@@ -310,7 +310,7 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 
 ---
 
-## [v1.6] - 2026-09-06
+## v1.6 - 2026-09-06
 
 ### Added
 - **Real-Time SoC Temperature Monitoring**: Added hardware chip temperature monitoring querying Android Thermal HAL (`dumpsys thermalservice`) and sysfs zones via Shizuku privileged shell access to display live CPU/GPU/SoC thermals during gameplay.
@@ -324,7 +324,7 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 
 ---
 
-## [v1.5] - 2026-09-02
+## v1.5 - 2026-09-02
 
 ### Added
 - **Fastlane Metadata Structure**: Added structured fastlane metadata and full historical changelogs (1 to 6) in `fastlane/metadata/android/en-US/` for F-Droid repository indexing.
@@ -335,7 +335,7 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 
 ---
 
-## [v1.4] - 2026-09-02
+## v1.4 - 2026-09-02
 
 ### Added
 - **SurfaceFlinger Game FPS Provider**: Added privileged frame monitoring using Shizuku to inspect compositor layers and sample real frame presentation buffers directly from active game `SurfaceView` buffer queues.
@@ -351,7 +351,7 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 
 ---
 
-## [v1.3] - 2026-08-23
+## v1.3 - 2026-08-23
 
 ### Added
 - **2-Color Precision Tachometer Icon**: Minimalist, high-contrast 2-color app icon in Obsidian Slate (`#0F141C`) and Electric Mint (`#00E676`) with mathematical centering across all launcher densities.
@@ -368,7 +368,7 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 
 ---
 
-## [v1.2] - 2026-07-15
+## v1.2 - 2026-07-15
 
 ### Added
 - **Persistent Storage via SharedPreferences**: Saves and restores overlay settings (text color, size, opacity, metric visibility choices, preset positioning, and manual drag coordinates) across app and service restarts.
@@ -380,7 +380,7 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 
 ---
 
-## [v1.1] - 2026-07-13
+## v1.1 - 2026-07-13
 
 ### Added
 - **Automatic Overlay Permission Detection**: Automatically detects when the `SYSTEM_ALERT_WINDOW` permission has been granted upon returning to the app without requiring an app restart.
@@ -391,7 +391,7 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 
 ---
 
-## [v1.0] - 2026-04-18
+## v1.0 - 2026-04-18
 
 ### Added
 - **Initial Release**: Lightweight, high-performance real-time FPS monitoring overlay for Android inspired by Samsung Perf Z.
@@ -404,37 +404,3 @@ Requested in [#47](https://github.com/rdevz-ph/FPS-Meter-Android/issues/47).
 - **Optional Shizuku Integration**: One-tap automated permission grant for overlay display without manual adb commands.
 
 ---
-
-[v4.0]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v4.0
-[v3.9]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v3.9
-[v3.8]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v3.8
-[v3.7]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v3.7
-[v3.6]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v3.6
-[v3.5]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v3.5
-[v3.4]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v3.4
-[v3.3]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v3.3
-[v3.2]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v3.2
-[v3.1]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v3.1
-[v3.0]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v3.0
-[v2.9-hotfix]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v2.9-hotfix
-[v2.9]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v2.9
-[v2.8]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v2.8
-[v2.8-beta]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v2.8-beta
-[v2.7]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v2.7
-[v2.6]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v2.6
-[v2.5]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v2.5
-[v2.4]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v2.4
-[v2.3]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v2.3
-[v2.2]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v2.2
-[v2.1]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v2.1
-[v2.0]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v2.0
-[v1.9]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v1.9
-[v1.8]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v1.8
-[v1.7]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v1.7
-[v1.6]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v1.6
-[v1.5]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v1.5
-[v1.4]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v1.4
-[v1.3]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v1.3
-[v1.2]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v1.2
-[v1.1]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v1.1
-[v1.0]: https://github.com/rdevz-ph/FPS-Meter-Android/releases/tag/v1.0

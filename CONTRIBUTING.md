@@ -14,7 +14,7 @@ You can contribute in several ways:
 ## Reporting Bugs
 
 Before submitting a bug report:
-1. Check the [existing issues](https://github.com/rdevz-ph/FPS-Meter-Android/issues) to see if the problem was already reported.
+1. Check the [existing issues](https://github.com/1-aftab/fps-meter/issues) to see if the problem was already reported.
 2. Verify you are using the latest release of FPS Meter.
 
 ### Recommended Step: Device Diagnostics (Version 2.7+)
@@ -93,7 +93,7 @@ To build and work on the project locally:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/rdevz-ph/FPS-Meter-Android.git
+   git clone https://github.com/1-aftab/fps-meter.git
    cd FPS-Meter-Android
    ```
 2. Build the debug APK:
