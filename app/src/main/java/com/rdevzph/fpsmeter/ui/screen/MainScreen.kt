@@ -1651,7 +1651,7 @@ fun OverlaySettingsPanel(
         Spacer(Modifier.height(8.dp))
 
         /**
-         * This code is the property of Romel Brosas (https://github.com/rdevz-ph/FPS-Meter-Android).
+         * This code is the property of Romel Brosas.
          * If you modify or reuse this code, please give appropriate credit to the author.
          */
         // CPU & GPU load toggles (Requires Shizuku)

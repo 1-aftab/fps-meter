@@ -1,81 +1,53 @@
-# Release Keystore & GitHub Actions Signing Setup Guide
+# Sign Fps Meter releases using Termux
 
-This guide covers how to generate a release signing keystore, convert it to Base64, and configure GitHub Secrets for automated release builds.
+GitHub Actions can build and sign the APK with the same private key every time and publish it directly to GitHub Releases. Until all four signing secrets are set, the workflow publishes a debug-signed APK instead. If only some secrets are set, it fails rather than silently publishing a differently signed build.
 
----
+## 1. Create a key on your phone
 
-## 1. Generate the Release Keystore
+In Termux, install Java and the GitHub CLI:
 
-Run the `keytool` command in your terminal. This generates a 2048-bit RSA key pair with a 10,000-day validity (~27 years).
-
-### Using PowerShell (Windows)
-```powershell
-& "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -v -keystore "fpsmeter-release.jks" -alias "fpsmeter" -keyalg RSA -keysize 2048 -validity 10000
+```sh
+pkg update
+pkg install openjdk-21 gh
 ```
 
-### Using Git Bash
-```bash
-"/c/Program Files/Android/Android Studio/jbr/bin/keytool.exe" -genkeypair -v -keystore "fpsmeter-release.jks" -alias "fpsmeter" -keyalg RSA -keysize 2048 -validity 10000
+If `openjdk-21` is unavailable in your Termux repository, install an available `openjdk` package that provides `keytool`. Generate the key in your private Termux home directory (not inside the Git repository):
+
+```sh
+cd ~
+umask 077
+keytool -genkeypair -v -keystore fpsmeter-release.jks -storetype PKCS12 -alias fpsmeter -keyalg RSA -keysize 2048 -validity 10000
 ```
 
-### Prompts Walkthrough:
-1. **Enter keystore password:** Type a strong password (save it in a password manager).
-2. **Re-enter new password:** Retype your password.
-3. **What is your first and last name?** Your name or developer handle (e.g. `Romel Brosas`).
-4. **Organizational Unit:** `Development` (or press Enter).
-5. **Organization:** `rdevz-ph` (or press Enter).
-6. **City or Locality:** `Manila` (or press Enter).
-7. **State or Province:** Your province / region (or press Enter).
-8. **Country Code:** `PH` (two-letter code).
-9. **Is CN=... correct?** Type `yes` and press Enter.
+Choose a strong keystore password and fill in the requested identity details. For PKCS12, use the same key password if prompted. **Keep the keystore and password safe and back them up securely.** Losing either means future builds cannot update existing installations. Never commit or share the file or passwords.
 
-> [!CAUTION]
-> Back up your `fpsmeter-release.jks` file securely (e.g., in a password manager, encrypted drive, or cloud storage). If you lose this file or password, you will not be able to update existing app installations on devices.
+## 2. Add secrets from Termux
 
----
+Authenticate `gh` with `gh auth login`, following the on-device instructions. Choose GitHub.com and HTTPS and complete authentication in your browser. Then run:
 
-## 2. Convert Keystore to Base64
-
-To pass the binary `.jks` file to GitHub Actions securely, convert it into a Base64 string and copy it to your clipboard.
-
-### Using PowerShell
-```powershell
-[Convert]::ToBase64String([IO.File]::ReadAllBytes("fpsmeter-release.jks")) | Set-Clipboard
+```sh
+gh secret set KEYSTORE_BASE64 --repo 1-aftab/fps-meter < <(base64 < ~/fpsmeter-release.jks | tr -d '\n')
+gh secret set KEYSTORE_PASSWORD --repo 1-aftab/fps-meter
+gh secret set KEY_ALIAS --repo 1-aftab/fps-meter
+gh secret set KEY_PASSWORD --repo 1-aftab/fps-meter
 ```
 
-### Using Git Bash
-```bash
-base64 -w 0 fpsmeter-release.jks | clip
+For the last three commands, enter the keystore password, the alias `fpsmeter`, and the key password respectively, when prompted. Avoid putting passwords in commands, shell history, chat, or files in the repository. The commands are intended for Termux's Bash shell; `gh secret set` reads the keystore from standard input without printing it. Check the secret **names** with:
+
+```sh
+gh secret list --repo 1-aftab/fps-meter
 ```
 
-The Base64 string is now in your clipboard ready to paste into GitHub.
+## 3. Run and download
 
----
+Once the updated workflow is merged to `main`, push to `main` or run it from Termux:
 
-## 3. Configure GitHub Repository Secrets
+```sh
+gh workflow run release.yml --repo 1-aftab/fps-meter --ref main
+gh run list --repo 1-aftab/fps-meter --workflow release.yml --limit 5
+gh release list --repo 1-aftab/fps-meter --limit 5
+```
 
-1. Go to your repository on GitHub: `https://github.com/rdevz-ph/FPS-Meter-Android`
-2. Navigate to: **Settings** &rarr; **Secrets and variables** &rarr; **Actions**.
-3. Click the green **New repository secret** button for each of the following:
+After a successful run, download `Fps-Meter-release.apk` from that run's GitHub Release. The workflow uses `assembleRelease`, signs using your secret keystore, and uploads directly to Releases, not Actions artifacts. Future releases signed with the same key can update each other, subject to Android version-code rules.
 
-| Secret Name | Value | Description |
-| :--- | :--- | :--- |
-| `KEYSTORE_BASE64` | *(Paste clipboard content)* | Base64-encoded string of `fpsmeter-release.jks`. |
-| `KEYSTORE_PASSWORD` | *(Your keystore password)* | Password created in Step 1. |
-| `KEY_ALIAS` | `fpsmeter` | Key alias used in Step 1. |
-| `KEY_PASSWORD` | *(Your keystore password)* | Same as `KEYSTORE_PASSWORD` (PKCS12 standard). |
-
----
-
-## 4. How the Workflows Use These Secrets
-
-* **Debug Workflow (`.github/workflows/android.yml`):**
-  - Triggers on every push to `main`.
-  - Builds and uploads `FPS-Meter-${TAG}-debug.apk`.
-  - Uses `gh release upload --clobber` to update the release without deleting existing release assets.
-
-* **Release Workflow (`.github/workflows/release.yml`):**
-  - Triggers on version tags (`v*`) or manual run via **Actions** &rarr; **Release Build** &rarr; **Run workflow**.
-  - Decodes `KEYSTORE_BASE64`, passes credentials to Gradle via environment variables.
-  - Produces `FPS-Meter-${TAG}-release.apk`.
-  - Attaches the release APK directly to the existing GitHub release without deleting existing debug builds or release notes.
+**First transition:** the existing APKs are debug-signed with different keys. Switching to your release key normally requires uninstalling the old app first, which deletes its local data. Keep using the same keystore afterward; changing it creates the same problem. GitHub Actions and write access to repository contents must be enabled.

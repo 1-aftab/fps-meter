@@ -2,7 +2,7 @@ name: Build and publish APK
 
 on:
   push:
-    branches: ["arena/7c59e445-fps-meter", "main"]
+    branches: ["arena/b2f21dc9-fps-meter", "main"]
   workflow_dispatch:
 
 permissions:
@@ -17,17 +17,77 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Build installable APK and run unit tests
-        run: bash ./gradlew --no-daemon testDebugUnitTest assembleDebug
+      - name: Configure signing
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -eu
+          if [ -z "$KEYSTORE_BASE64" ] && [ -z "$KEYSTORE_PASSWORD" ] && [ -z "$KEY_ALIAS" ] && [ -z "$KEY_PASSWORD" ]; then
+            echo 'mode=debug' >> "$GITHUB_OUTPUT"
+          elif [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo '::error::Set all four signing secrets, or remove all four to use a debug-signed build.'
+            exit 1
+          else
+            printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/fpsmeter-release.jks"
+            test -s "$RUNNER_TEMP/fpsmeter-release.jks"
+            echo 'mode=release' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Run unit tests
+        run: bash ./gradlew --no-daemon testDebugUnitTest
+      - name: Build signed release APK
+        if: steps.signing.outputs.mode == 'release'
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/fpsmeter-release.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -eu
+          bash ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk Fps-Meter-release.apk
+      - name: Verify release signing without publishing a test key
+        if: steps.signing.outputs.mode == 'debug'
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/fpsmeter-test.jks
+          KEYSTORE_PASSWORD: ephemeral-test-password
+          KEY_ALIAS: test
+          KEY_PASSWORD: ephemeral-test-password
+        run: |
+          set -eu
+          keytool -genkeypair -keystore "$KEYSTORE_FILE" -storetype PKCS12 \
+            -storepass "$KEYSTORE_PASSWORD" -keypass "$KEY_PASSWORD" -alias "$KEY_ALIAS" \
+            -keyalg RSA -keysize 2048 -validity 1 -dname 'CN=Temporary CI Test'
+          bash ./gradlew --no-daemon assembleRelease
+          test -s app/build/outputs/apk/release/app-release.apk
+          rm -f "$KEYSTORE_FILE"
+      - name: Build debug APK when signing is not configured
+        if: steps.signing.outputs.mode == 'debug'
+        run: |
+          set -eu
+          bash ./gradlew --no-daemon assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk Fps-Meter-debug.apk
       - name: Publish APK directly to GitHub Releases
         env:
           GH_TOKEN: ${{ github.token }}
           COMMIT: ${{ github.sha }}
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
+          SIGNING_MODE: ${{ steps.signing.outputs.mode }}
         run: |
           set -eu
-          cp app/build/outputs/apk/debug/app-debug.apk Fps-Meter-debug.apk
           tag="build-${RUN_ID}-${RUN_ATTEMPT}"
-          gh release create "$tag" Fps-Meter-debug.apk --target "$COMMIT" \
-            --title "Fps Meter $tag" --notes "Installable debug-signed APK for commit $COMMIT. This build uses an automatically generated debug signing key; APKs from different builds may require uninstalling the previous version before installation. Package: com.aftab.fpsmeter."
+          if [ "$SIGNING_MODE" = release ]; then
+            apk=Fps-Meter-release.apk
+            notes="Release-signed APK for commit $COMMIT. Package: com.aftab.fpsmeter."
+          else
+            apk=Fps-Meter-debug.apk
+            notes="Debug-signed APK for commit $COMMIT. Debug keys can differ between builds; installing an update may require uninstalling the previous version. Package: com.aftab.fpsmeter."
+          fi
+          gh release create "$tag" "$apk" --target "$COMMIT" --title "Fps Meter $tag" --notes "$notes"
+      - name: Remove signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/fpsmeter-release.jks" "$RUNNER_TEMP/fpsmeter-test.jks"

@@ -1,21 +1,21 @@
 # FPS Meter Android v4.0
 
 ### What's Changed
-- Added fixes for GPU load showing `--%` on Qualcomm Adreno devices in Root and Shizuku modes by reading KGSL busy percentage through privileged shell ([#69](https://github.com/rdevz-ph/FPS-Meter-Android/issues/69)).
+- Added fixes for GPU load showing `--%` on Qualcomm Adreno devices in Root and Shizuku modes by reading KGSL busy percentage through privileged shell (upstream issue 69).
 - Added direct and privileged sysfs GPU load reading for MediaTek GED devices, falling back to dumpsys gpu only when sysfs is unavailable.
-- Added fixes for inaccurate RAM readings showing 100% available and 0 GB used on custom ROMs and virtual memory setups by reading kernel memory info and preventing available memory from exceeding total memory ([#69](https://github.com/rdevz-ph/FPS-Meter-Android/issues/69)).
+- Added fixes for inaccurate RAM readings showing 100% available and 0 GB used on custom ROMs and virtual memory setups by reading kernel memory info and preventing available memory from exceeding total memory (upstream issue 69).
 - Updated Device Diagnostics to detect and show direct sysfs GPU load readings for both MediaTek GED and Qualcomm KGSL hardware.
 
 ### Release Highlights
 
 | CPU & GPU Load Toggles | Live Overlay Telemetry |
 | :---: | :---: |
-| ![CPU & GPU Load Toggles](https://raw.githubusercontent.com/rdevz-ph/FPS-Meter-Android/main/screenshots/3.9/3.9_cpu_gpu_load_toggles.jpg) | ![Live Overlay Telemetry](https://raw.githubusercontent.com/rdevz-ph/FPS-Meter-Android/main/screenshots/3.9/3.9_rtss_overlay_sample.jpg) |
+| ![CPU & GPU Load Toggles](./screenshots/3.9/3.9_cpu_gpu_load_toggles.jpg) | ![Live Overlay Telemetry](./screenshots/3.9/3.9_rtss_overlay_sample.jpg) |
 
 > [!NOTE]
 > CPU and GPU load monitoring was tested on MediaTek (MTK) SoC devices only (developer's current device). If your device is not reading CPU or GPU load, open a new issue on GitHub with your device diagnostics (`Settings` > `Device Diagnostics` > `Report on GitHub`) and clearly state your issue so the automated bot does not flag it as spam.
 
-For the complete release history, see [CHANGELOG.md](https://github.com/rdevz-ph/FPS-Meter-Android/blob/main/CHANGELOG.md). For known Android system behaviors and limitations, see [KNOWN_ISSUES_AND_LIMITATIONS.md](https://github.com/rdevz-ph/FPS-Meter-Android/blob/main/KNOWN_ISSUES_AND_LIMITATIONS.md).
+For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For known Android system behaviors and limitations, see [KNOWN_ISSUES_AND_LIMITATIONS.md](./KNOWN_ISSUES_AND_LIMITATIONS.md).
 
 ### Features
 - Choice between Choreographer and SurfaceFlinger FPS measurement providers

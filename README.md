@@ -60,9 +60,11 @@ See [known issues and limitations](KNOWN_ISSUES_AND_LIMITATIONS.md) and the [set
 
 ## Build & releases
 
-The GitHub Actions workflow runs unit tests and builds an installable **debug-signed** APK, then attaches it directly to a GitHub Release. It does **not** upload the APK as an Actions artifact or use Actions artifact storage. A push to `main` triggers the workflow; it can also be run manually from the Actions tab once present on the default branch. The workflow needs permission to write repository contents.
+The GitHub Actions workflow runs unit tests and publishes the APK directly to GitHub Releases, without uploading Actions artifacts. A push to `main` triggers the workflow; manual runs are also available. It needs permission to write repository contents.
 
-> **Signing:** The APK in Releases is a debug build, not a production-signed release build. Its signing key can differ between builds. Android may require you to uninstall the old build before installing an update, which removes local app data. It can coexist with the original app because the application ID is different.
+Once your signing secrets are configured, the workflow produces a release-signed `Fps-Meter-release.apk` using the same key on every run. Until then, it produces a debug-signed `Fps-Meter-debug.apk` instead. See the [Termux signing guide](tutorials/KEYSTORE_SETUP.md) to set up your own key.
+
+> **Signing:** The existing APKs are debug-signed and may use different keys. Switching to a release-signed build normally requires uninstalling the old APK, which deletes local app data. Back up your release key: losing it prevents future updates signed with the same identity.
 
 ### Build locally
 
