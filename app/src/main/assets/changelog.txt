@@ -1,0 +1,191 @@
+## Version 4.0
+- Added fixes for GPU load showing --% on Qualcomm Adreno devices in Root and Shizuku modes by reading KGSL busy percentage through privileged shell (#69).
+- Added direct and privileged sysfs GPU load reading for MediaTek GED devices, falling back to dumpsys gpu only when sysfs is unavailable.
+- Added fixes for inaccurate RAM readings showing 100% available and 0 GB used on custom ROMs and virtual memory setups by reading kernel memory info and preventing available memory from exceeding total memory (#69).
+- Updated Device Diagnostics to detect and show direct sysfs GPU load readings for both MediaTek GED and Qualcomm KGSL hardware.
+
+## Version 3.9
+- Added CPU Load (%) and GPU Load (%) toggles in Display Elements to show live CPU utilization and GPU activity on both the Pill and RTSS overlays (#59).
+- Added a Hide Floating Bubble button to the assistive popup menu so you can dismiss the floating assistive bubble and its dialog at the same time (#67).
+- Added raw CPU and GPU load readings to Device Diagnostics and included them in exported dumps.
+
+## Version 3.8
+- Added a bubble opacity slider under Floating Assistive Bubble in Quick Access settings to adjust the transparency of the floating on-screen bubble, including its inactive OFF state (#65).
+- Added dynamic Celsius scale labels with degree symbols to the right vertical axis of the temperature chart in game analytics.
+
+## Version 3.7
+- Added a game analytics screen in History with a ten-metric summary card, an interactive framerate and temperature chart, and a frame time chart (#62).
+- Added a CSV export button in game analytics to save performance records to local storage or share them with other applications.
+- Fixed an issue where Magisk was misidentified as KernelSU due to version string matching.
+
+## Version 3.6
+- Added Swap (Virtual RAM) overlay toggle under the RAM Overlays section with usage percentage and GB or MB unit formatting (#53).
+- Fixed root mode detection and switch lockout on KernelSU and APatch by inspecting mounts and requesting root execution directly.
+- Extended Device Diagnostics to show the active operating mode (Root vs Shizuku), detected root manager, su binary location, and version.
+
+## Version 3.5
+- Added Root Mode in Settings with automatic root binary detection, allowing rooted devices to run privileged SurfaceFlinger FPS and hardware thermals without Shizuku.
+- Added a dedicated RAM Overlays section with separate toggles for Available RAM and Used RAM alongside their percentages, and an option to switch between GB and MB units.
+- Fixed a crash on Android 9 caused by an unsupported text view method (#52).
+
+## Version 3.4
+- Added a Battery Current (mA) toggle under Battery Wattage in Overlay settings so you can hide the milliamperes value and show only watts.
+- Added an Auto-Hide Bubble & Double-Tap Overlay option under Floating Assistive Bubble in Settings to hide the green floating bubble while the overlay is visible and let you double-tap the stats overlay to collapse it back into the floating bubble.
+- Added a Show Chip Name toggle below Overlay Style when RTSS is selected so you can hide the processor name header at the top of the overlay.
+- Requested in #47.
+
+## Version 3.3
+- Added surfaceflinger TimeStats as fallback if Latency wont work.
+- Added an option in Overlay settings to disable the FPS meter and auto-hide provider settings.
+- Added fixes for single-line overlay wrapping onto a second line on tablets and wide displays (#43).
+
+## Version 3.2
+- Added Battery Power output in Overlay settings to display real-time power in watts and current in milliamperes.
+- Added a snapshot of battery wattage, voltage, and raw current telemetry to Device Diagnostics.
+- Added Start on Boot option in Settings to start the overlay automatically when your device finishes booting.
+- Fixed an issue where the bottom floating navigation toolbar overlapped the keyboard while typing.
+- Fixed an issue where the FPS counter stopped updating when a game switched dynamically between OpenGL and Vulkan.
+- Turning off Auto-Start on Target Apps now automatically disables the Accessibility Service when Shizuku is granted.
+
+## Version 3.1
+- Fixed a crash when opening the floating bubble menu in landscape mode during games.
+- Fixed an issue where the Games and History screens could not scroll when the phone was in landscape orientation.
+
+## Version 3.0
+- Added MSI Afterburner Style (RTSS) overlay with multi-column hardware telemetry.
+- Added color-coded hardware rows for GPU, CPU with MHz frequency, dedicated SoC temperature, Battery, RAM, and FPS.
+- Added processor and SoC model header anchored at the top of the Afterburner overlay.
+- Added dynamic system font integration so the overlay follows the user's active device font.
+- Added Overlay Style selector in Overlay settings.
+
+## Version 2.9-hotfix
+- Fixed an issue where the overlay would briefly show and then auto-hide when returning to a game from the home screen or recent apps.
+- Fixed an issue where OEM game sidebars like Transsion Smart Panel, Xiaomi Game Turbo, and Samsung Game Booster caused the overlay to stop.
+- Fixed an issue where Google Play Games sign-in popups and account banners caused the overlay to auto-hide.
+- Note: These issues only affect the auto-start overlay feature via Accessibility Service. If you do not use auto-start, you can safely skip this update.
+
+## Version 2.9
+- Added force stop and reset recovery flow to resolve Android accessibility service deadlocks.
+- Added shortcut to App Info for manual force stop on non-Shizuku devices.
+- Added one-tap accessibility service enabling and restarting via Shizuku.
+
+## Version 2.8
+- Fixed missing GPU temperature overlay on devices with combined AP Thermal HAL sensors.
+- Added Linux sysfs thermal fallback and sensor merging for Adreno, Mali, and Exynos GPU hardware.
+- Added Kernel Thermal Zones dump export (.txt) with direct save, share, and copy in Device Diagnostics.
+- Added a third-line overlay showing available memory and occupied RAM percentage with a settings toggle.
+- Added single-line overlay toggle for wide screens, tablets, and landscape gaming.
+- Added Telegram community link in Settings.
+
+## Version 2.7
+- Added in-app changelog bottom sheet for version updates and release history.
+- Added dedicated Device Diagnostics screen with hardware, thermal, and Shizuku raw data.
+- Added one-tap shortcut to report diagnostics to GitHub issues.
+- Updated overlay opacity setting to only affect text opacity.
+- Added official Shizuku icon on the dashboard card.
+- Added Privacy Policy link in settings.
+
+## Version 2.6
+- Added live benchmark scorecard preview dialog with one-tap sharing in History.
+- Added Return to App button on the floating assistive overlay menu.
+- Updated GitHub branding icons across Settings, Updates, and Developer cards.
+- Enhanced accessibility service privacy configuration.
+- Added live Android CI status badge and streamlined documentation.
+
+## Version 2.5
+- Added real-time app version and build number indicator to the startup splash screen.
+- Updated ShizukuProvider declaration to follow current Shizuku API documentation.
+
+## Version 2.4
+- Material 3 Expressive Floating Toolbar and vibrant action button.
+- Enabled R8 minification and resource shrinking, reducing APK size to 1.6 MB.
+- Added debug build advisory dialog linking to official GitHub releases.
+- Full-screen content scrolling behind floating toolbar.
+
+## Version 2.3
+- Added full Simplified Chinese (values-zh) localization.
+- Added in-app language switcher in Settings (System, English, Chinese).
+- Layout fixes: Text overflow protection and scrollable chips for multi-language display.
+
+## Version 2.2
+- Set HUD background pill opacity (0-100%) independently from text opacity.
+- Added separate overall opacity and background pill opacity sliders in Overlay settings.
+- Export and share custom benchmark scorecard images from recorded gameplay sessions.
+- Added animated loading placeholders to the Games screen while launcher apps load.
+
+## Version 2.1
+- Dark AMOLED theme with pure black (#000000) background for OLED displays.
+- Dedicated full-page Settings screen with back navigation.
+- TopAppBar overflow menu with About info, Settings, and Donation chooser.
+- Real-time battery percentage indicator on HUD overlay.
+- Unified battery telemetry merging temperature and percentage.
+- Support and Donation dialog with links for Ko-fi and Buy Me a Coffee.
+
+## Version 2.0
+- Added universal Auto-Record All Games master toggle on Games screen.
+- Streamlined Games interface by hiding per-game recording dot buttons when Auto-Record All is active.
+- Added informative safety confirmation dialog before activating universal recording.
+- Assistive floating bubble menu allows immediate 1-tap recording without per-game configuration.
+- Added real per-app launcher icons in History screen with in-memory LRU caching.
+
+## Version 1.9
+- Modernized Material 3 bottom navigation with dedicated Overlay, Games, and History tabs.
+- Added optional lightweight per-game FPS recording and session statistics.
+- Added dedicated FPS History screen with session records and delete confirmation.
+- Added interactive floating assistive quick menu to start/stop recording and toggle HUD in-game.
+- Added direct 1-tap game launcher button in Games list.
+- Recording protection guard gating in-game recording strictly to enabled games.
+
+## Version 1.8
+- Replaced broad QUERY_ALL_PACKAGES permission with targeted launcher-intent queries filter.
+- Streamlined layout spacing across developer card and footer actions.
+- Added official website and setup documentation quick access.
+
+## Version 1.7
+- Corrected Qualcomm Snapdragon SoC silicon temperature calculation.
+- Added dedicated CPU and GPU temperature overlay toggles.
+- Added adaptive multi-line layout dynamically formatting 1 to 3 metrics in single line and 4+ metrics in two lines.
+- Verified hardware thermal monitoring across Qualcomm and MediaTek devices.
+
+## Version 1.6
+- Added real-time SoC (CPU/GPU) temperature monitoring via Shizuku privileged Thermal HAL access.
+- Added independent toggles for Battery Temp and SoC Temp in overlay settings.
+- Enhanced overlay layout with single-line enforcement and distinct BATT and SOC tags.
+- Added built-in crash reporter with copy, share, and direct GitHub issue filing.
+- Fixed overlay view initialization safety during app startup and upgrades.
+
+## Version 1.5
+- Clarified Shizuku integration in settings to highlight privileged real game FPS monitoring.
+- Added Fastlane metadata and removed foojay-resolver plugin for official F-Droid compliance.
+
+## Version 1.4
+- SurfaceFlinger FPS: Measure true game frame rates via privileged Shizuku access.
+- Choreographer Mode: Low-overhead display vsync timing for general UI monitoring.
+- Graphics API Detection: Automatically detects Vulkan and OpenGL ES game pipelines.
+- Graphics API Overlay Badge: Optional [VK] or [GL] HUD badge on the overlay.
+- Self-Healing Layer Recovery: Prevents 0 FPS stalls when switching between games.
+- Graceful fallback to Choreographer if Shizuku is stopped.
+
+## Version 1.3
+- Minimalist 2-color precision tachometer app icon.
+- Quick Settings Tile: Toggle the FPS overlay directly from the notification shade.
+- Floating Assistive Bubble: Draggable overlay bubble for 1-tap counter toggle.
+- Auto On/Off: Automatically start/stop overlay when target games launch or close.
+- App Selector: Searchable dialog with filter chips to pick auto-start games.
+- Immediate accessibility permission detection on resume.
+
+## Version 1.2
+- Added SharedPreferences persistent storage to remember overlay settings across restarts.
+- Added Reset Settings button under overlay controls with confirmation dialog.
+- Added interactive updates card footer displaying current application version.
+- Refined visual alignments and centered layouts inside settings cards.
+
+## Version 1.1
+- Added auto-detection for overlay permission settings when resuming the app.
+- Implemented GitHub Actions automated release pipeline with release notes extraction.
+
+## Version 1.0
+- Lightweight real-time FPS overlay for Android inspired by Samsung Perf Z.
+- Choreographer vsync measurement.
+- Real-time frame time (ms) and battery temperature monitoring.
+- Dynamic color coding and preset positioning.

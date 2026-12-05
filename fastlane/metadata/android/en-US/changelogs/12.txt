@@ -1,0 +1,6 @@
+- Dark AMOLED theme with pure black (#000000) background for OLED displays.
+- Dedicated full-page Settings screen with back navigation.
+- TopAppBar overflow menu with About info, Settings, and Donation chooser.
+- Real-time battery percentage indicator on the HUD overlay.
+- Unified battery telemetry merging temperature and percentage when both are active.
+- Support and Donation dialog with links for Ko-fi and Buy Me a Coffee.
