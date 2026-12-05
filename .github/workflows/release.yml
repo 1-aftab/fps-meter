@@ -1,8 +1,8 @@
-name: Build unsigned pre-release APK
+name: Build debug APK
 
 on:
   push:
-    branches: ["arena/c9630274-fps-meter", "main"]
+    branches: ["arena/2bb9527f-fps-meter", "main"]
   workflow_dispatch:
 
 permissions:
@@ -17,21 +17,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Run unit tests and build unsigned release
-        run: bash ./gradlew --no-daemon testDebugUnitTest assembleRelease
-      - name: Align and check the unsigned APK
+      - name: Run unit tests and build debug APK
+        run: bash ./gradlew --no-daemon testDebugUnitTest assembleDebug
+      - name: Verify the debug APK signature
         run: |
           set -eu
           tools_dir="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
-          test -x "$tools_dir/zipalign"
-          test -x "$tools_dir/apksigner"
-          "$tools_dir/zipalign" -P 16 -f 4 app/build/outputs/apk/release/app-release-unsigned.apk Fps-Meter-unsigned.apk
-          "$tools_dir/zipalign" -c -P 16 4 Fps-Meter-unsigned.apk
-          if "$tools_dir/apksigner" verify Fps-Meter-unsigned.apk; then
-            echo '::error::Expected an unsigned APK, but a valid signature was found.'
-            exit 1
-          fi
-      - name: Publish unsigned APK directly to a pre-release
+          cp app/build/outputs/apk/debug/app-debug.apk Fps-Meter-debug.apk
+          "$tools_dir/apksigner" verify --verbose Fps-Meter-debug.apk
+      - name: Publish debug APK directly to GitHub Releases
         env:
           GH_TOKEN: ${{ github.token }}
           COMMIT: ${{ github.sha }}
@@ -39,7 +33,7 @@ jobs:
           RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
           set -eu
-          tag="unsigned-${RUN_ID}-${RUN_ATTEMPT}"
-          gh release create "$tag" Fps-Meter-unsigned.apk --target "$COMMIT" --prerelease \
-            --title "Fps Meter unsigned pre-release $tag" \
-            --notes "Unsigned, zip-aligned release APK for commit $COMMIT. Sign and verify it locally before installation. Package: com.aftab.fpsmeter."
+          tag="debug-${RUN_ID}-${RUN_ATTEMPT}"
+          gh release create "$tag" Fps-Meter-debug.apk --target "$COMMIT" \
+            --title "Fps Meter debug $tag" \
+            --notes "Installable debug-signed APK for commit $COMMIT. This is a debuggable build; debug keys can differ between runs, so updating may require uninstalling the previous APK and losing local data. Package: com.aftab.fpsmeter."
