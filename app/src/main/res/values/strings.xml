@@ -369,9 +369,9 @@
     <string name="bench_acceptable">Acceptable Performance</string>
     <string name="bench_throttling">Heavy Throttling</string>
     <string name="bench_device_prefix">Device: %s</string>
-    <string name="bench_footer">FPS Meter for Android • rdevz-ph</string>
+    <string name="bench_footer">Fps Meter</string>
     <string name="share_benchmark_scorecard">Share Benchmark Scorecard</string>
-    <string name="bench_share_text">FPS Benchmark for %1$s: Avg %2$d FPS, Peak %3$d FPS, Min %4$d FPS recorded with FPS Meter Android\nhttps://github.com/rdevz-ph/FPS-Meter-Android</string>
+    <string name="bench_share_text">FPS Benchmark for %1$s: Avg %2$d FPS, Peak %3$d FPS, Min %4$d FPS recorded with FPS Meter Android\nhttps://github.com/1-aftab/fps-meter</string>
     <string name="bench_card_failed">Failed to generate benchmark card: %s</string>
 
     <!-- ViewModel status -->

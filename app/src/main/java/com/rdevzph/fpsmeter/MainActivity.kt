@@ -12,6 +12,15 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.dp
+import com.rdevzph.fpsmeter.util.AccessGate
 import androidx.compose.runtime.*
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.ViewModelProvider
@@ -50,13 +59,6 @@ class MainActivity : ComponentActivity() {
             FpsViewModel.Factory(packageManager, this)
         ).get(FpsViewModel::class.java)
 
-        // Request POST_NOTIFICATIONS on Android 13+
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
-                != PackageManager.PERMISSION_GRANTED) {
-                notificationPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
-            }
-        }
 
         setContent {
             val themeSettings by viewModel.themeSettings.collectAsState()
@@ -80,7 +82,45 @@ class MainActivity : ComponentActivity() {
                     showSplash = false
                 }
 
-                MainScreen(
+                var unlocked by remember { mutableStateOf(AccessGate.isUnlocked(this@MainActivity)) }
+                if (!unlocked) {
+                    var passkey by remember { mutableStateOf("") }
+                    var invalid by remember { mutableStateOf(false) }
+                    Surface(modifier = Modifier.fillMaxSize()) {
+                        Column(
+                            modifier = Modifier.fillMaxSize().padding(24.dp),
+                            verticalArrangement = Arrangement.Center,
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text("Fps Meter", style = MaterialTheme.typography.headlineMedium)
+                            Spacer(Modifier.height(12.dp))
+                            Text("Enter your passkey to continue")
+                            Spacer(Modifier.height(20.dp))
+                            OutlinedTextField(
+                                value = passkey,
+                                onValueChange = { passkey = it.filter(Char::isDigit).take(4); invalid = false },
+                                label = { Text("Passkey") },
+                                singleLine = true,
+                                visualTransformation = PasswordVisualTransformation(),
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+                                isError = invalid,
+                                supportingText = { if (invalid) Text("Incorrect passkey") }
+                            )
+                            Spacer(Modifier.height(8.dp))
+                            Button(onClick = {
+                                if (passkey == "2210") {
+                                    AccessGate.unlock(this@MainActivity)
+                                    passkey = ""
+                                    unlocked = true
+                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                                        checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                                        notificationPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                                    }
+                                } else { invalid = true; passkey = "" }
+                            }) { Text("Unlock") }
+                        }
+                    }
+                } else MainScreen(
                     viewModel = viewModel,
                     showSplash = showSplash,
                     currentLanguage = remember { LocaleHelper.getLanguage(this@MainActivity) },

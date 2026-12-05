@@ -42,7 +42,7 @@ class FpsTileService : TileService() {
     override fun onClick() {
         super.onClick()
 
-        if (!Settings.canDrawOverlays(this)) {
+        if (!com.rdevzph.fpsmeter.util.AccessGate.isUnlocked(this) || !Settings.canDrawOverlays(this)) {
             Toast.makeText(this, getString(R.string.overlay_permission_required_tile), Toast.LENGTH_LONG).show()
             val appIntent = Intent(this, MainActivity::class.java).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

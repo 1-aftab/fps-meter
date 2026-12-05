@@ -170,19 +170,7 @@ fun MainScreen(
     val changelogKey = remember(versionName, buildNumber) {
         "changelog_seen_v${versionName}_b$buildNumber"
     }
-    var showChangelogSheet by rememberSaveable {
-        val isCurrentVersionSeen = prefs.getBoolean(changelogKey, false)
-        if (!isCurrentVersionSeen) {
-            val editor = prefs.edit()
-            prefs.all.keys
-                .filter { it.startsWith("changelog_seen_") || it.startsWith("last_seen_changelog_") }
-                .forEach { oldKey -> editor.remove(oldKey) }
-            editor.apply()
-            mutableStateOf(true)
-        } else {
-            mutableStateOf(false)
-        }
-    }
+    var showChangelogSheet by rememberSaveable { mutableStateOf(false) }
 
     val dismissChangelog: () -> Unit = {
         showChangelogSheet = false
@@ -192,7 +180,7 @@ fun MainScreen(
     val isDebugBuild = remember(context) {
         (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
     }
-    var showDebugWarningDialog by rememberSaveable { mutableStateOf(isDebugBuild) }
+    var showDebugWarningDialog by rememberSaveable { mutableStateOf(false) }
 
     val toggleOverlay: () -> Unit = {
         if (overlayRunning) {
@@ -315,26 +303,8 @@ fun MainScreen(
                                         expanded = showOverflowMenu,
                                         onDismissRequest = { showOverflowMenu = false }
                                     ) {
-                                        DropdownMenuItem(
-                                            text = { Text(stringResource(R.string.changelog_title)) },
-                                            leadingIcon = {
-                                                Icon(Icons.Default.AutoAwesome, contentDescription = null)
-                                            },
-                                            onClick = {
-                                                showOverflowMenu = false
-                                                showChangelogSheet = true
-                                            }
-                                        )
-                                        DropdownMenuItem(
-                                            text = { Text(stringResource(R.string.common_about)) },
-                                            leadingIcon = {
-                                                Icon(Icons.Default.Info, contentDescription = null)
-                                            },
-                                            onClick = {
-                                                showOverflowMenu = false
-                                                showAboutDialog = true
-                                            }
-                                        )
+
+
                                         DropdownMenuItem(
                                             text = { Text(stringResource(R.string.common_settings)) },
                                             leadingIcon = {
@@ -345,16 +315,7 @@ fun MainScreen(
                                                 isSettingsOpen = true
                                             }
                                         )
-                                        DropdownMenuItem(
-                                            text = { Text(stringResource(R.string.common_donate)) },
-                                            leadingIcon = {
-                                                Icon(Icons.Default.Favorite, contentDescription = null, tint = Color(0xFFE91E63))
-                                            },
-                                            onClick = {
-                                                showOverflowMenu = false
-                                                showDonationDialog = true
-                                            }
-                                        )
+
                                     }
                                 }
                             },
@@ -550,138 +511,6 @@ fun MainScreen(
                 // === Info Card ===
                 InfoCard()
 
-                // === Developer & Footer Links Section ===
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    DeveloperCard()
-
-                    // === Official Website Card ===
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(20.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceColorAtElevation(1.dp)
-                        ),
-                        border = androidx.compose.foundation.BorderStroke(
-                            1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
-                        )
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://rdevz-ph.github.io/FPS-Meter-Android/"))
-                                    context.startActivity(intent)
-                                }
-                                .padding(horizontal = 16.dp, vertical = 13.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(38.dp)
-                                    .clip(CircleShape)
-                                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Language,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-                            Spacer(Modifier.width(14.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = stringResource(R.string.official_website),
-                                    style = MaterialTheme.typography.titleSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Spacer(Modifier.height(2.dp))
-                                Text(
-                                    text = stringResource(R.string.official_website_desc),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                            }
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-
-                    // === Footer (Check Updates Card) ===
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(20.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceColorAtElevation(1.dp)
-                        ),
-                        border = androidx.compose.foundation.BorderStroke(
-                            1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
-                        )
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/rdevz-ph/FPS-Meter-Android"))
-                                    context.startActivity(intent)
-                                }
-                                .padding(horizontal = 16.dp, vertical = 13.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(38.dp)
-                                    .clip(CircleShape)
-                                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_github),
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-                            Spacer(Modifier.width(14.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(
-                                        text = stringResource(R.string.check_for_updates),
-                                        style = MaterialTheme.typography.titleSmall,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                    Spacer(Modifier.width(8.dp))
-                                    Text(
-                                        text = "v$versionName",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                                        fontWeight = FontWeight.Medium
-                                    )
-                                }
-                                Spacer(Modifier.height(2.dp))
-                                Text(
-                                    text = "github.com/rdevz-ph/FPS-Meter-Android",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                            }
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
                 Spacer(Modifier.navigationBarsPadding().height(100.dp))
             }
         }
@@ -998,11 +827,7 @@ fun SplashOverlay(
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
-                Text(
-                    stringResource(R.string.app_by_author),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+
             }
 
             val versionDisplay = remember(versionName, buildNumber) {
@@ -1167,11 +992,11 @@ fun ShizukuCard(
 @Composable
 fun StatusChip(label: String, active: Boolean, modifier: Modifier = Modifier) {
     val bgColor = if (active)
-        Color(0xFF4CAF50).copy(alpha = 0.12f) else Color(0xFFB3261E).copy(alpha = 0.12f)
+        Color(0xFFB0B0B0).copy(alpha = 0.12f) else Color(0xFFB3261E).copy(alpha = 0.12f)
     val borderColor = if (active)
-        Color(0xFF4CAF50).copy(alpha = 0.4f) else Color(0xFFB3261E).copy(alpha = 0.4f)
+        Color(0xFFB0B0B0).copy(alpha = 0.4f) else Color(0xFFB3261E).copy(alpha = 0.4f)
     val icon = if (active) Icons.Default.CheckCircle else Icons.Default.Cancel
-    val iconColor = if (active) Color(0xFF4CAF50) else Color(0xFFB3261E)
+    val iconColor = if (active) Color(0xFFB0B0B0) else Color(0xFFB3261E)
 
     Surface(
         modifier = modifier.border(1.dp, borderColor, RoundedCornerShape(10.dp)),
@@ -1232,7 +1057,7 @@ fun OverlayPermissionCard(
                     Icon(
                         Icons.Default.CheckCircle,
                         null,
-                        tint = Color(0xFF4CAF50),
+                        tint = Color(0xFFB0B0B0),
                         modifier = Modifier.size(18.dp)
                     )
                 }
@@ -1307,7 +1132,7 @@ fun OverlayControlCard(
                         modifier = Modifier
                             .size(10.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFF4CAF50))
+                            .background(Color(0xFFB0B0B0))
                     )
                 }
             }
@@ -2328,21 +2153,21 @@ fun OverlaySettingsPanel(
                 Spacer(Modifier.width(8.dp))
                 Text(
                     buildAnnotatedString {
-                        val fpsValueColor = if (settings.color == OverlaySettings.AUTO_COLOR) Color(0xFF4CAF50) else Color(settings.color)
+                        val fpsValueColor = if (settings.color == OverlaySettings.AUTO_COLOR) Color(0xFFB0B0B0) else Color(settings.color)
 
                         if (isAfterburner) {
                             val socModel = DeviceHardwareHelper.getSocModel()
-                            val colorGpu = Color(0xFF00E676)
-                            val colorCpu = Color(0xFF00B0FF)
-                            val colorSocTag = Color(0xFF00E5FF)
-                            val colorBat = Color(0xFFFFA000)
-                            val colorRam = Color(0xFFBA68C8)
-                            val colorSwap = Color(0xFFE040FB)
-                            val colorFps = Color(0xFFFF8A80)
-                            val colorVal = Color(0xFFFF7A00)
+                            val colorGpu = Color.White
+                            val colorCpu = Color.White
+                            val colorSocTag = Color.White
+                            val colorBat = Color.White
+                            val colorRam = Color.White
+                            val colorSwap = Color.White
+                            val colorFps = Color.White
+                            val colorVal = Color.White
                             val colorNa = Color(0xFF808080)
                             val colorSoc = Color(0xFFB0BEC5)
-                            val colorApi = Color(0xFFFF5722) // Distinct orange for Vulkan
+                            val colorApi = Color.White // Distinct orange for Vulkan
 
                             fun appendPreviewRow(
                                 tag: String,
@@ -2491,7 +2316,7 @@ fun OverlaySettingsPanel(
                                 }
                             }
                         } else {
-                            val labelColor = Color(0xFF00E5FF)
+                            val labelColor = Color.White
                             val valueColor = Color.White
 
                             if (settings.showFps) {
@@ -2505,7 +2330,7 @@ fun OverlaySettingsPanel(
 
                                 if (hasApi) {
                                     withStyle(SpanStyle(color = Color.Gray)) { append("  |  ") }
-                                    withStyle(SpanStyle(color = Color(0xFFFF5722), fontWeight = FontWeight.Bold)) {
+                                    withStyle(SpanStyle(color = Color.White, fontWeight = FontWeight.Bold)) {
                                         append("VK")
                                     }
                                 }
@@ -2747,7 +2572,7 @@ fun DeveloperCard() {
                     .clip(CircleShape)
                     .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f))
                     .clickable {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://romel-portfolio.vercel.app/"))
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/1-aftab/fps-meter"))
                         context.startActivity(intent)
                     },
                 contentAlignment = Alignment.Center
@@ -2767,7 +2592,7 @@ fun DeveloperCard() {
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
                     .clickable {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://romel-portfolio.vercel.app/"))
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/1-aftab/fps-meter"))
                         context.startActivity(intent)
                     }
                     .padding(horizontal = 8.dp, vertical = 2.dp)
@@ -2802,7 +2627,7 @@ fun DeveloperCard() {
             ) {
                 OutlinedButton(
                     onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://rdevz-ph.github.io/FPS-Meter-Android/"))
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/1-aftab/fps-meter"))
                         context.startActivity(intent)
                     },
                     shape = RoundedCornerShape(12.dp),
@@ -2826,7 +2651,7 @@ fun DeveloperCard() {
 
                 Button(
                     onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/rdevz-ph"))
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/1-aftab/fps-meter"))
                         context.startActivity(intent)
                     },
                     shape = RoundedCornerShape(12.dp),

@@ -52,64 +52,64 @@ data class AppThemeSettings(
 }
 
 private val DarkColors = darkColorScheme(
-    primary = Color(0xFF80FF72),
-    onPrimary = Color(0xFF003A00),
-    primaryContainer = Color(0xFF005200),
-    onPrimaryContainer = Color(0xFF9BFF8A),
-    secondary = Color(0xFFB5CCAB),
-    onSecondary = Color(0xFF213420),
-    secondaryContainer = Color(0xFF374B35),
-    onSecondaryContainer = Color(0xFFD1E8C6),
-    background = Color(0xFF0E1410),
-    onBackground = Color(0xFFDDE5D8),
-    surface = Color(0xFF141A14),
-    onSurface = Color(0xFFDDE5D8),
-    surfaceVariant = Color(0xFF3D4B3C),
-    onSurfaceVariant = Color(0xFFBDCAB9),
-    error = Color(0xFFFFB4AB),
-    errorContainer = Color(0xFF93000A),
-    onErrorContainer = Color(0xFFFFDAD6),
+    primary = Color(0xFFC9C9C9),
+    onPrimary = Color(0xFF222222),
+    primaryContainer = Color(0xFF303030),
+    onPrimaryContainer = Color(0xFFD4D4D4),
+    secondary = Color(0xFFC1C1C1),
+    onSecondary = Color(0xFF2C2C2C),
+    secondaryContainer = Color(0xFF434343),
+    onSecondaryContainer = Color(0xFFDDDDDD),
+    background = Color(0xFF121212),
+    onBackground = Color(0xFFE1E1E1),
+    surface = Color(0xFF181818),
+    onSurface = Color(0xFFE1E1E1),
+    surfaceVariant = Color(0xFF454545),
+    onSurfaceVariant = Color(0xFFC4C4C4),
+    error = Color(0xFFC9C9C9),
+    errorContainer = Color(0xFF2D2D2D),
+    onErrorContainer = Color(0xFFE5E5E5),
 )
 
 private val AmoledDarkColors = darkColorScheme(
-    primary = Color(0xFF80FF72),
-    onPrimary = Color(0xFF003A00),
-    primaryContainer = Color(0xFF004400),
-    onPrimaryContainer = Color(0xFF9BFF8A),
-    secondary = Color(0xFFB5CCAB),
-    onSecondary = Color(0xFF213420),
-    secondaryContainer = Color(0xFF202620),
-    onSecondaryContainer = Color(0xFFD1E8C6),
+    primary = Color(0xFFC9C9C9),
+    onPrimary = Color(0xFF222222),
+    primaryContainer = Color(0xFF282828),
+    onPrimaryContainer = Color(0xFFD4D4D4),
+    secondary = Color(0xFFC1C1C1),
+    onSecondary = Color(0xFF2C2C2C),
+    secondaryContainer = Color(0xFF242424),
+    onSecondaryContainer = Color(0xFFDDDDDD),
     background = Color(0xFF000000),
     onBackground = Color(0xFFEEEEEE),
     surface = Color(0xFF000000),
     onSurface = Color(0xFFEEEEEE),
     surfaceVariant = Color(0xFF141414),
-    onSurfaceVariant = Color(0xFFC0C8BF),
+    onSurfaceVariant = Color(0xFFC5C5C5),
     surfaceContainer = Color(0xFF0A0A0A),
     surfaceContainerHigh = Color(0xFF121212),
     surfaceContainerHighest = Color(0xFF1A1A1A),
-    error = Color(0xFFFFB4AB),
-    errorContainer = Color(0xFF93000A),
-    onErrorContainer = Color(0xFFFFDAD6),
+    error = Color(0xFFC9C9C9),
+    errorContainer = Color(0xFF2D2D2D),
+    onErrorContainer = Color(0xFFE5E5E5),
 )
 
 private val LightColors = lightColorScheme(
-    primary = Color(0xFF1B6E17),
+    primary = Color(0xFF4B4B4B),
     onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFF9BFF8A),
-    onPrimaryContainer = Color(0xFF002200),
-    secondary = Color(0xFF4E6B4C),
+    primaryContainer = Color(0xFFD4D4D4),
+    onPrimaryContainer = Color(0xFF141414),
+    secondary = Color(0xFF5F5F5F),
     onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFD1E8C6),
-    onSecondaryContainer = Color(0xFF0B210D),
-    background = Color(0xFFF6FBF1),
-    onBackground = Color(0xFF181D17),
-    surface = Color(0xFFF6FBF1),
-    onSurface = Color(0xFF181D17),
-    error = Color(0xFFBA1A1A),
-    errorContainer = Color(0xFFFFDAD6),
-    onErrorContainer = Color(0xFF410002),
+    secondaryContainer = Color(0xFFDDDDDD),
+    onSecondaryContainer = Color(0xFF181818),
+    background = Color(0xFFF8F8F8),
+    onBackground = Color(0xFF1B1B1B),
+    surface = Color(0xFFF8F8F8),
+    onSurface = Color(0xFF1B1B1B),
+    error = Color(0xFF4A4A4A),
+    errorContainer = Color(0xFFE5E5E5),
+    onErrorContainer = Color(0xFF141414),
 )
 
 @Composable
@@ -119,26 +119,9 @@ fun FpsMeterTheme(
     isAmoled: Boolean = false,
     content: @Composable () -> Unit
 ) {
+    // A fixed neutral palette keeps the app monochrome regardless of wallpaper.
     val colorScheme = when {
-        isAmoled -> {
-            if (dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                val context = LocalContext.current
-                dynamicDarkColorScheme(context).copy(
-                    background = Color.Black,
-                    surface = Color.Black,
-                    surfaceVariant = Color(0xFF141414),
-                    surfaceContainer = Color(0xFF0A0A0A),
-                    surfaceContainerHigh = Color(0xFF121212),
-                    surfaceContainerHighest = Color(0xFF1A1A1A)
-                )
-            } else {
-                AmoledDarkColors
-            }
-        }
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
+        isAmoled -> AmoledDarkColors
         darkTheme -> DarkColors
         else -> LightColors
     }

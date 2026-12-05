@@ -54,7 +54,7 @@ class CrashActivity : ComponentActivity() {
         const val EXTRA_ERROR_NAME = "extra_error_name"
         const val EXTRA_ERROR_MESSAGE = "extra_error_message"
         const val EXTRA_APP_VERSION = "extra_app_version"
-        private const val GITHUB_ISSUES_URL = "https://github.com/rdevz-ph/FPS-Meter-Android/issues/new"
+        private const val GITHUB_ISSUES_URL = "https://github.com/1-aftab/fps-meter/issues/new"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

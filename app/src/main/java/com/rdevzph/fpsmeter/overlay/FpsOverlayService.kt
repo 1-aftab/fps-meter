@@ -337,6 +337,10 @@ class FpsOverlayService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (!com.rdevzph.fpsmeter.util.AccessGate.isUnlocked(this)) {
+            stopSelf()
+            return START_NOT_STICKY
+        }
         when (intent?.action) {
             ACTION_STOP -> {
                 stop(this)
@@ -779,19 +783,8 @@ class FpsOverlayService : Service() {
     private fun updateOverlayText() {
         if (!::overlayView.isInitialized) return
         val fps = currentFps
-        val fpsValueColor = if (textColor == OverlaySettings.AUTO_COLOR) {
-             when {
-                fps >= 60 -> Color.GREEN
-                fps >= 45 -> Color.YELLOW
-                fps >= 30 -> Color.rgb(255, 165, 0)
-                fps > 0 -> Color.RED
-                else -> Color.GREEN
-            }
-        } else {
-            textColor
-        }
-
-        val labelColor = Color.parseColor("#00E5FF") // Cyan accent
+        val fpsValueColor = if (textColor == OverlaySettings.AUTO_COLOR) Color.WHITE else textColor
+        val labelColor = Color.WHITE
         val valueColor = Color.WHITE
 
         val batteryTemp = batteryMonitor?.getTemperature() ?: 0f
@@ -833,20 +826,20 @@ class FpsOverlayService : Service() {
             val socModel = DeviceHardwareHelper.getSocModel()
             val cpuFreq = DeviceHardwareHelper.getCpuFrequencyMhz()
 
-            val colorGpu = Color.parseColor("#00E676")   // Bright Green
-            val colorCpu = Color.parseColor("#00B0FF")   // Sky Blue
-            val colorSocTag = Color.parseColor("#00E5FF") // Electric Cyan
-            val colorBat = Color.parseColor("#FFA000")   // Amber Gold
-            val colorRam = Color.parseColor("#BA68C8")   // Orchid / Violet
-            val colorSwap = Color.parseColor("#E040FB")  // Neon Magenta for SWP
-            val colorFps = Color.parseColor("#FF8A80")   // Salmon Coral
-            val colorVal = Color.parseColor("#FF7A00")   // Bright Orange for active values
+            val colorGpu = Color.WHITE   // Bright Green
+            val colorCpu = Color.WHITE   // Sky Blue
+            val colorSocTag = Color.WHITE // Electric Cyan
+            val colorBat = Color.WHITE   // Amber Gold
+            val colorRam = Color.WHITE   // Orchid / Violet
+            val colorSwap = Color.WHITE  // Neon Magenta for SWP
+            val colorFps = Color.WHITE   // Salmon Coral
+            val colorVal = Color.WHITE   // Bright Orange for active values
             val colorNa = Color.parseColor("#808080")    // Medium Gray for N/A
             val colorSoc = Color.parseColor("#B0BEC5")   // Soft Silver for SoC header
             val colorApi = if (detectedGraphicsApi == GraphicsApi.VULKAN) {
-                Color.parseColor("#FF5722") // Distinct orange for Vulkan
+                Color.WHITE // Distinct orange for Vulkan
             } else {
-                Color.parseColor("#2196F3") // Blue for OpenGL ES
+                Color.WHITE // Blue for OpenGL ES
             }
 
             val standardHeaderWidth = overlayView.paint.measureText("GPU    ").toInt()
@@ -1081,9 +1074,9 @@ class FpsOverlayService : Service() {
             // Graphics API tag (when using SurfaceFlinger provider and option enabled)
             if (hasApi) {
                 val apiColor = if (detectedGraphicsApi == GraphicsApi.VULKAN) {
-                    Color.parseColor("#FF5722") // Distinct orange for Vulkan
+                    Color.WHITE // Distinct orange for Vulkan
                 } else {
-                    Color.parseColor("#2196F3") // Blue for OpenGL ES
+                    Color.WHITE // Blue for OpenGL ES
                 }
                 ssb.append("  |  ", Color.GRAY)
                 ssb.append(detectedGraphicsApi.shortLabel, apiColor, StyleSpan(Typeface.BOLD))
